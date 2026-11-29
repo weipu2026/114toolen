@@ -1,0 +1,14 @@
+{
+  "name": "114tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "36 browser-only calculators, converters and utilities.",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node serve.js 8080",
+    "test": "node build.js && node test/smoke.js && node test/seo.js && node test/fuzz.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
