@@ -459,4 +459,97 @@
       };
     }
   };
+
+  /* ---- date details ---- */
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = (t.getUTCDay() + 6) % 7;
+    t.setUTCDate(t.getUTCDate() - day + 3);
+    var firstThursday = t.getTime();
+    var year = t.getUTCFullYear();
+    t.setUTCMonth(0, 1);
+    if (t.getUTCDay() !== 4) t.setUTCDate(1 + ((4 - t.getUTCDay()) + 7) % 7);
+    var week1 = t.getTime();
+    return Math.round((firstThursday - week1) / 604800000) + 1;
+  }
+  T['date-details'] = {
+    fields: [
+      { name: 'date', type: 'date', label: 'Date', value: A() ? A().today() : '2026-11-29' }
+    ],
+    compute: function (v) {
+      var a = A();
+      var d = a.parseDate(v.date);
+      if (!d) return { note: { text: 'Pick a date.', warn: true } };
+      var start = new Date(d.getFullYear(), 0, 1);
+      var doy = Math.floor((d - start) / 86400000) + 1;
+      var end = new Date(d.getFullYear(), 11, 31);
+      var daysInYear = (d.getFullYear() % 4 === 0 && d.getFullYear() % 100 !== 0) || d.getFullYear() % 400 === 0 ? 366 : 365;
+      var week = isoWeek(d);
+      return {
+        primary: [{
+          label: a.dateStr(d),
+          value: WEEKDAYS[d.getDay()],
+          sub: 'Day ' + doy + ' of ' + daysInYear + ' · ISO week ' + week
+        }],
+        rows: [
+          { label: 'Day of year', value: doy + ' of ' + daysInYear },
+          { label: 'ISO week number', value: 'Week ' + week + ' of ' + d.getFullYear() },
+          { label: 'Weekday', value: WEEKDAYS[d.getDay()] },
+          { label: 'Days remaining in the year', value: (daysInYear - doy) + ' days' },
+          { label: 'Quarter', value: 'Q' + (Math.floor(d.getMonth() / 3) + 1) },
+          { label: 'Leap year', value: daysInYear === 366 ? 'Yes — ' + d.getFullYear() + ' has 366 days' : 'No — ' + d.getFullYear() + ' has 365 days' }
+        ],
+        note: { text: 'ISO weeks start on Monday; week 1 is the week containing the year’s first Thursday, so late December can fall in week 1 of the next year.' }
+      };
+    }
+  };
+
+  /* ---- zodiac ---- */
+  var SIGNS = [
+    ['Capricorn', 'Dec 22 – Jan 19', 'earth'], ['Aquarius', 'Jan 20 – Feb 18', 'air'],
+    ['Pisces', 'Feb 19 – Mar 20', 'water'], ['Aries', 'Mar 21 – Apr 19', 'fire'],
+    ['Taurus', 'Apr 20 – May 20', 'earth'], ['Gemini', 'May 21 – Jun 20', 'air'],
+    ['Cancer', 'Jun 21 – Jul 22', 'water'], ['Leo', 'Jul 23 – Aug 22', 'fire'],
+    ['Virgo', 'Aug 23 – Sep 22', 'earth'], ['Libra', 'Sep 23 – Oct 22', 'air'],
+    ['Scorpio', 'Oct 23 – Nov 21', 'water'], ['Sagittarius', 'Nov 22 – Dec 21', 'fire']
+  ];
+  function signOf(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    if ((m === 12 && day >= 22) || (m === 1 && day <= 19)) return 0;
+    if ((m === 1 && day >= 20) || (m === 2 && day <= 18)) return 1;
+    if ((m === 2 && day >= 19) || (m === 3 && day <= 20)) return 2;
+    if ((m === 3 && day >= 21) || (m === 4 && day <= 19)) return 3;
+    if ((m === 4 && day >= 20) || (m === 5 && day <= 20)) return 4;
+    if ((m === 5 && day >= 21) || (m === 6 && day <= 20)) return 5;
+    if ((m === 6 && day >= 21) || (m === 7 && day <= 22)) return 6;
+    if ((m === 7 && day >= 23) || (m === 8 && day <= 22)) return 7;
+    if ((m === 8 && day >= 23) || (m === 9 && day <= 22)) return 8;
+    if ((m === 9 && day >= 23) || (m === 10 && day <= 22)) return 9;
+    if ((m === 10 && day >= 23) || (m === 11 && day <= 21)) return 10;
+    return 11;
+  }
+  T['zodiac-sign-calculator'] = {
+    fields: [
+      { name: 'date', type: 'date', label: 'Birth date', value: A() ? A().today() : '2026-11-29' }
+    ],
+    compute: function (v) {
+      var a = A();
+      var d = a.parseDate(v.date);
+      if (!d) return { note: { text: 'Pick a date.', warn: true } };
+      var i = signOf(d);
+      var rows = SIGNS.map(function (s, idx) {
+        return [s[0], s[1], s[2] + (idx === i ? '  ← your sign' : '')];
+      });
+      return {
+        primary: [{
+          label: a.dateStr(d) + ' is',
+          value: SIGNS[i][0],
+          sub: SIGNS[i][1] + ' · ' + SIGNS[i][2] + ' sign'
+        }],
+        table: { head: ['Sign', 'Date range', 'Element'], rows: rows },
+        note: { text: 'Sun-sign boundaries shift by about a day year to year; cusp dates are approximate.' }
+      };
+    }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

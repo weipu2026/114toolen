@@ -2,6 +2,7 @@
 (function (root) {
   'use strict';
   var T = root.TOOLS || (root.TOOLS = {});
+  function A() { return root.App; }
 
   var GROUPS = {
     length: {
@@ -199,6 +200,214 @@
         }],
         table: { head: ['Scale', 'Value'], rows: rows, numeric: [1] },
         note: { text: 'Kelvin and Rankine are absolute scales and do not use the degree symbol.' }
+      };
+    }
+  };
+  /* ---- fuel economy ---- */
+  T['fuel-economy-converter'] = {
+    fields: [
+      { name: 'value', type: 'number', label: 'Economy figure', value: 30, step: 'any', min: 0, half: true },
+      {
+        name: 'from', type: 'select', label: 'Unit', value: 'mpgus', half: true,
+        options: [
+          { value: 'mpgus', label: 'US mpg (mi/US gal)' },
+          { value: 'mpguk', label: 'UK mpg (mi/UK gal)' },
+          { value: 'l100', label: 'L/100 km (Canada, Europe)' },
+          { value: 'kml', label: 'km per litre' }
+        ]
+      },
+      { name: 'distance', type: 'number', label: 'Trip distance (miles or km)', value: 500, step: 'any', min: 0, half: true },
+      { name: 'price', type: 'number', label: 'Fuel price', value: 3.5, step: '0.01', min: 0, half: true },
+      {
+        name: 'priceUnit', type: 'select', label: 'Fuel price unit', value: 'perL',
+        options: [{ value: 'perL', label: 'Per litre (CA, UK)' }, { value: 'perGal', label: 'Per US gallon (US)' }]
+      }
+    ],
+    compute: function (v) {
+      var a = A();
+      var l100; // litres per 100 km
+      if (v.from === 'mpgus') l100 = 235.214583 / v.value;
+      else if (v.from === 'mpguk') l100 = 282.481 / v.value;
+      else if (v.from === 'l100') l100 = v.value;
+      else l100 = 100 / v.value;
+      if (!(l100 > 0 && isFinite(l100))) return { note: { text: 'Enter an economy figure greater than zero.', warn: true } };
+      var table = [
+        ['US mpg', smart(235.214583 / l100)],
+        ['UK mpg', smart(282.481 / l100)],
+        ['L/100 km', smart(l100)],
+        ['km per litre', smart(100 / l100)]
+      ];
+      var isMiles = v.from === 'mpgus' || v.from === 'mpguk';
+      var dist = isMiles ? v.distance * 1.609344 : v.distance;
+      var litres = dist / 100 * l100;
+      var cost = v.priceUnit === 'perL' ? litres * v.price : litres / 3.78541 * v.price;
+      var partner = v.from === 'mpgus' ? ['L/100 km', smart(l100)]
+        : v.from === 'mpguk' ? ['L/100 km', smart(l100)]
+          : v.from === 'l100' ? ['US mpg', smart(235.214583 / l100)]
+            : ['US mpg', smart(235.214583 / l100)];
+      var label = v.from === 'l100' ? ' L/100km' : v.from === 'kml' ? ' km/L' : ' mpg';
+      return {
+        primary: [{
+          label: v.value + label + ' equals',
+          value: partner[1] + ' ' + partner[0],
+          sub: 'Full table below.'
+        }],
+        rows: [
+          { label: 'US mpg', value: table[0][1] },
+          { label: 'UK mpg', value: table[1][1] },
+          { label: 'L/100 km', value: table[2][1] },
+          { label: 'km per litre', value: table[3][1] }
+        ],
+        table: {
+          head: ['Unit', 'Value'],
+          rows: [['US mpg', table[0][1]], ['UK mpg', table[1][1]], ['L/100 km', table[2][1]], ['km per litre', table[3][1]]],
+          numeric: [1]
+        },
+        note: {
+          text: 'Trip: ' + a.fmt(v.distance, 0) + (isMiles ? ' miles' : ' km') + ' ≈ ' + a.fmt(litres, 1) + ' L ≈ ' + a.money(cost) + ' at ' + a.money(v.price) + ' per ' + (v.priceUnit === 'perL' ? 'litre' : 'US gallon') + '. Real-world figures run 20–30% worse on short trips.'
+        }
+      };
+    }
+  };
+
+  /* ---- file size ---- */
+  var DEC = ['B', 'kB', 'MB', 'GB', 'TB', 'PB'];
+  var BIN = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB'];
+  function sizeTable(bytes) {
+    var rows = [];
+    for (var i = 0; i < DEC.length; i++) {
+      var dv = bytes / Math.pow(1000, i);
+      var bv = bytes / Math.pow(1024, i);
+      if (dv >= 0.01 || i === 0) rows.push([DEC[i] + ' (1000)', smart(dv)]);
+      if (i > 0 && bv >= 0.01) rows.push([BIN[i] + ' (1024)', smart(bv)]);
+    }
+    return rows;
+  }
+  T['file-size-converter'] = {
+    fields: [
+      { name: 'value', type: 'number', label: 'Size', value: 1, step: 'any', min: 0, half: true },
+      {
+        name: 'from', type: 'select', label: 'Unit', value: 'GB', half: true,
+        options: DEC.map(function (u) { return { value: u, label: u + ' (1000-based)' }; })
+      },
+      { name: 'binary', type: 'checkbox', label: 'Show binary (1024) equivalents too', value: true }
+    ],
+    compute: function (v) {
+      var a = A();
+      var bytes = v.value * Math.pow(1000, DEC.indexOf(v.from));
+      if (!(bytes >= 0)) return { note: { text: 'Enter a size of zero or more.', warn: true } };
+      var rows = sizeTable(bytes);
+      if (!v.binary) rows = rows.filter(function (r) { return r[0].indexOf('(1024)') === -1; });
+      return {
+        primary: [{
+          label: v.value + ' ' + v.from + ' equals',
+          value: smart(bytes) + ' B',
+          sub: 'Decimal and binary spelled out below.'
+        }],
+        table: { head: ['Unit', 'Value'], rows: rows, numeric: [1] },
+        note: { text: 'Drive makers use 1000-based GB; Windows reports 1024-based GiB — a 500 GB drive shows about 465 “GB” in File Explorer.' }
+      };
+    }
+  };
+
+  /* ---- Roman numerals ---- */
+  var ROMAN_MAP = [
+    [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
+    [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+  ];
+  function toRoman(n) {
+    var out = '';
+    for (var i = 0; i < ROMAN_MAP.length; i++) {
+      while (n >= ROMAN_MAP[i][0]) { out += ROMAN_MAP[i][1]; n -= ROMAN_MAP[i][0]; }
+    }
+    return out;
+  }
+  function fromRoman(s) {
+    s = s.trim().toUpperCase();
+    if (!/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s)) return null;
+    var total = 0;
+    for (var i = 0; i < ROMAN_MAP.length; i++) {
+      while (s.indexOf(ROMAN_MAP[i][1]) === 0) { total += ROMAN_MAP[i][0]; s = s.slice(ROMAN_MAP[i][1].length); }
+    }
+    return total;
+  }
+  T['roman-numeral-converter'] = {
+    fields: [
+      {
+        name: 'mode', type: 'select', label: 'Direction', value: 'toRoman',
+        options: [{ value: 'toRoman', label: 'Number → Roman' }, { value: 'fromRoman', label: 'Roman → number' }]
+      },
+      { name: 'value', type: 'text', label: 'Number or numeral', value: 1987 }
+    ],
+    compute: function (v) {
+      if (v.mode === 'toRoman') {
+        var n = parseInt(v.value, 10);
+        if (!isFinite(n) || n < 1 || n > 3999) return { note: { text: 'Whole numbers from 1 to 3999 only.', warn: true } };
+        return {
+          primary: [{ label: n + ' in Roman numerals', value: toRoman(n) }],
+          note: { text: 'Subtractive notation: 4 is IV (5 − 1), 9 is IX, 40 is XL, 90 is XC, 400 is CD, 900 is CM.' }
+        };
+      }
+      var r = fromRoman(String(v.value));
+      if (r === null) return { note: { text: 'That is not a well-formed Roman numeral.', warn: true } };
+      return {
+        primary: [{ label: String(v.value).trim().toUpperCase() + ' equals', value: r }],
+        note: { text: 'Validated against the subtractive rules — a smaller value before a larger one subtracts.' }
+      };
+    }
+  };
+
+  /* ---- Morse code ---- */
+  var MORSE = {
+    A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....',
+    I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.',
+    Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-',
+    Y: '-.--', Z: '--..',
+    '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-', '5': '.....',
+    '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+    '.': '.-.-.-', ',': '--..--', '?': '..--..', "'": '.----.', '!': '-.-.--',
+    '/': '-..-.', '(': '-.--.', ')': '-.--.-', '&': '.-...', ':': '---...', ';': '-.-.-.',
+    '=': '-...-', '+': '.-.-.', '-': '-....-', '_': '..--.-', '"': '.-..-.', '$': '...-..-',
+    '@': '.--.-.'
+  };
+  var REVERSE = {};
+  Object.keys(MORSE).forEach(function (k) { REVERSE[MORSE[k]] = k; });
+  T['morse-code-translator'] = {
+    fields: [
+      {
+        name: 'mode', type: 'select', label: 'Direction', value: 'toMorse',
+        options: [{ value: 'toMorse', label: 'Text → Morse' }, { value: 'fromMorse', label: 'Morse → text' }]
+      },
+      { name: 'text', type: 'textarea', label: 'Text or Morse code', value: 'SOS' }
+    ],
+    compute: function (v) {
+      if (v.mode === 'toMorse') {
+        var words = String(v.text || '').toUpperCase().split(/\s+/).filter(Boolean);
+        if (!words.length) return { note: { text: 'Type some text first.', warn: true } };
+        var out = words.map(function (w) {
+          return w.split('').map(function (ch) {
+            return MORSE[ch] || (ch.match(/[À-ÿ]/) ? MORSE[ch.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase()] || '?' : '?');
+          }).join(' ');
+        }).join(' / ');
+        var unknown = out.indexOf('?') >= 0;
+        return {
+          primary: [{ label: 'Morse code', value: out }],
+          note: unknown
+            ? { text: 'Unmapped characters are shown as “?” — Morse has no code for every symbol.', warn: true }
+            : { text: 'Letters are separated by spaces, words by “ / ”.'}
+        };
+      }
+      var groups = String(v.text || '').trim().split(/\s*\/\s*|\s{2,}/);
+      var words = groups.map(function (g) {
+        return g.trim().split(/\s+/).filter(Boolean).map(function (code) {
+          return REVERSE[code] || '';
+        }).join('');
+      });
+      var text = words.join(' ').trim();
+      if (!text) return { note: { text: 'No decodable Morse found — use spaces between letters and “/” between words.', warn: true } };
+      return {
+        primary: [{ label: 'Decoded text', value: text }],
+        note: { text: 'ITU alphabet; unknown dot/dash groups decode to nothing and are skipped.' }
       };
     }
   };

@@ -330,4 +330,52 @@
       };
     }
   };
+
+  /* ---- text diff ---- */
+  function lcsLines(a, b) {
+    var n = a.length, m = b.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) dp[i] = new Array(m + 1).fill(0);
+    for (var i2 = n - 1; i2 >= 0; i2--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i2][j] = a[i2] === b[j] ? dp[i2 + 1][j + 1] + 1 : Math.max(dp[i2 + 1][j], dp[i2][j + 1]);
+      }
+    }
+    var out = [], i3 = 0, j2 = 0;
+    while (i3 < n && j2 < m) {
+      if (a[i3] === b[j2]) { out.push(['=', a[i3], b[j2]]); i3++; j2++; }
+      else if (dp[i3 + 1][j2] >= dp[i3][j2 + 1]) { out.push(['-', a[i3], '']); i3++; }
+      else { out.push(['+', '', b[j2]]); j2++; }
+    }
+    while (i3 < n) { out.push(['-', a[i3++], '']); }
+    while (j2 < m) { out.push(['+', '', b[j2++]]); }
+    return out;
+  }
+  T['text-diff'] = {
+    fields: [
+      { name: 'old', type: 'textarea', label: 'Original text', value: 'Hello world\nThis is the old line\nThird line here' },
+      { name: 'new', type: 'textarea', label: 'Revised text', value: 'Hello there\nThis is the old line\nA brand new line' }
+    ],
+    compute: function (v) {
+      var a = A();
+      var oldLines = String(v.old || '').split('\n');
+      var newLines = String(v.new || '').split('\n');
+      var diff = lcsLines(oldLines, newLines);
+      var rows = diff.map(function (d) {
+        return [d[0] === '=' ? 'unchanged' : d[0] === '-' ? 'removed' : 'added', d[1], d[2]];
+      });
+      var added = rows.filter(function (r) { return r[0] === 'added'; }).length;
+      var removed = rows.filter(function (r) { return r[0] === 'removed'; }).length;
+      var changed = rows.filter(function (r) { return r[0] !== 'unchanged'; }).map(function (r) { return (r[1] || r[2]); }).filter(Boolean);
+      return {
+        primary: [{
+          label: 'Diff summary',
+          value: added + ' added ﾷ ' + removed + ' removed',
+          sub: changed.length + ' changed lines total'
+        }],
+        table: { head: ['Status', 'Original', 'Revised'], rows: rows },
+        note: { text: 'Line-based diff: a one-word change shows as one removed and one added line. Both texts stay in your browser.' }
+      };
+    }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

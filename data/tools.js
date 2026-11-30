@@ -5,24 +5,24 @@ module.exports = {
     domain: 'https://114446.xyz',
     contact: 'voncing@gmail.com',
     tagline: 'Free online tools that run in your browser',
-    description: 'Thirty-six free online tools for math, unit conversion, dates, text, code and images. Everything runs locally in your browser — no uploads, no sign-up.',
+    description: 'Fifty-four free online tools for math, unit conversion, dates, text, code, security and images. Everything runs locally in your browser — no uploads, no sign-up.',
     updated: '2026-11-29' // update when visible copy changes; used by sitemap and JSON-LD
   },
 
   categories: [
     {
       slug: 'calculators', name: 'Calculators',
-      blurb: 'Everyday math: percentages, body mass, tips, pay, interest and area.',
-      desc: 'Six browser-based calculators for percentages, BMI, tips, hourly pay, compound interest and square footage. No uploads and no sign-up.',
+      blurb: 'Everyday math: percentages, body mass, tips, pay, interest, area, tax, loans and grades.',
+      desc: 'Eleven browser-based calculators for percentages, BMI, tips, hourly pay, compound interest, square footage, sales tax, mortgage payments, GPA, unit prices and number-to-words. No uploads and no sign-up.',
       intro: [
-        'These six calculators cover the sums that come up every week: a discount, a tip, a body mass index, a pay comparison, a savings projection or the area of a room. Each one takes a small number of inputs and shows the formula it used, so the result can be checked by hand.',
+        'These calculators cover the sums that come up every week: a discount, a tip, a body mass index, a pay comparison, a savings projection, the area of a room, the sales tax on a purchase, a monthly mortgage payment, a GPA, a unit price comparison or the words on a cheque. Each one takes a small number of inputs and shows the formula it used, so the result can be checked by hand.',
         'Everything runs in JavaScript on your device. Nothing is sent to a server, there is no account and no usage limit, and each page can be bookmarked with its inputs in the URL.'
       ]
     },
     {
       slug: 'converters', name: 'Unit Converters',
-      blurb: 'Length, weight, temperature, area, speed and cooking volumes.',
-      desc: 'Convert length, weight, temperature, area, speed and cooking volumes using exact definitions, with a full comparison table for every input.',
+      blurb: 'Length, weight, temperature, area, speed, cooking, fuel economy, file sizes, Roman numerals and Morse code.',
+      desc: 'Convert length, weight, temperature, area, speed, cooking volumes, fuel economy, file sizes, Roman numerals and Morse code using exact definitions, with a full comparison table for every input.',
       intro: [
         'Unit conversion is mostly multiplication, except when it is not: temperature needs an offset, US and UK cooking volumes differ, and a US short ton is not the same as a UK long ton. These converters use the exact legal definitions and show every supported unit at once, so you can compare instead of converting twice.',
         'The tables are generated in the browser from a single base unit per category, which keeps the ratios consistent across every pair of units.'
@@ -30,37 +30,37 @@ module.exports = {
     },
     {
       slug: 'datetime', name: 'Date & Time',
-      blurb: 'Age, date differences, timesheets, timestamps, countdowns and time zones.',
-      desc: 'Calculate ages, date gaps, timesheet hours, Unix timestamps, countdowns and world clock conversions, with daylight saving handled.',
+      blurb: 'Age, date differences, timesheets, timestamps, countdowns, time zones, weekday and week-number lookups and zodiac signs.',
+      desc: 'Calculate ages, date gaps, timesheet hours, Unix timestamps, countdowns, world clock conversions, weekday/day-of-year/week-number lookups and zodiac signs, with daylight saving handled.',
       intro: [
-        'Dates are the category where naive arithmetic fails most often: months have different lengths, leap years appear every four years, and daylight saving moves an hour twice a year. These tools work with real calendar dates and time zone rules rather than assuming 30-day months or a fixed offset.',
+        'Dates are the category where naive arithmetic fails most often: months have different lengths, leap years appear every four years, and daylight saving moves an hour twice a year. These tools work with real calendar dates and time zone rules rather than assuming 30-day months or a fixed offset. Alongside the converters you also get weekday, day-of-year and week-number lookups, plus the zodiac sign for any date.',
         'All calculations happen locally. Time zone offsets come from the browser’s own IANA database, so they stay correct for past and future dates without a server lookup.'
       ]
     },
     {
       slug: 'text', name: 'Text Tools',
-      blurb: 'Count, convert, clean, sort and generate text without pasting it into an ad farm.',
-      desc: 'Count words and characters, change case, remove duplicate lines, sort lists and generate placeholder text — all without sending your text anywhere.',
+      blurb: 'Count, convert, clean, sort, diff and generate text without pasting it into an ad farm.',
+      desc: 'Count words and characters, change case, remove duplicate lines, sort lists, diff two texts and generate placeholder text — all without sending your text anywhere.',
       intro: [
-        'Text utilities are the tools people reach for with drafts, keyword lists and exported data, which makes them the worst place to paste something confidential into an ad-supported site. These six run entirely in the page: the text never leaves the browser.',
+        'Text utilities are the tools people reach for with drafts, keyword lists and exported data, which makes them the worst place to paste something confidential into an ad-supported site. These run entirely in the page: the text never leaves the browser.',
         'The counters report words, characters, sentences, UTF-8 bytes and the limits that matter for meta descriptions, posts and SMS. The cleanup tools keep the original order unless you ask otherwise.'
       ]
     },
     {
       slug: 'developer', name: 'Developer Tools',
-      blurb: 'Base64, URL encoding, colors, QR codes, UUIDs and passwords.',
-      desc: 'Encode Base64 and URLs, convert colors, generate QR codes, UUIDs and strong passwords locally in the browser, with no data sent to a server.',
+      blurb: 'Base64, URL encoding, colors, QR codes, UUIDs, passwords, hashing, JWT, contrast and base conversion.',
+      desc: 'Encode Base64 and URLs, convert colors, generate QR codes, UUIDs and strong passwords, hash text with SHA, decode JWTs, check WCAG contrast and convert number bases locally in the browser, with no data sent to a server.',
       intro: [
-        'Small developer utilities should not require an account, an API key or a round trip to someone else’s server. Encoding a token, checking a contrast ratio, generating a UUID or making a QR code are all operations a browser can do offline.',
+        'Small developer utilities should not require an account, an API key or a round trip to someone else’s server. Encoding a token, hashing a string, decoding a JWT, checking a contrast ratio, generating a UUID or making a QR code are all operations a browser can do offline.',
         'Random values here come from crypto.getRandomValues rather than Math.random, and the QR and color tools use the same libraries and formulas you would run locally.'
       ]
     },
     {
       slug: 'image', name: 'Image & Files',
-      blurb: 'Compress, resize, convert and crop images, and merge PDFs — all on your device.',
-      desc: 'Compress, resize, convert and crop images, build favicons and merge PDFs on your own device. Files are processed locally and never uploaded.',
+      blurb: 'Compress, resize, convert and crop images, work out aspect ratios, and merge PDFs — all on your device.',
+      desc: 'Compress, resize, convert and crop images, calculate aspect ratios, build favicons and merge PDFs on your own device. Files are processed locally and never uploaded.',
       intro: [
-        'Image and PDF tools usually ask you to upload the file first, which means a passport photo or a signed contract sits on a stranger’s disk. Everything on this page is processed with the Canvas API and pdf-lib inside the browser tab.',
+        'Image and PDF tools usually ask you to upload the file first, which means a passport photo or a signed contract sits on a stranger’s disk. Everything on this page is processed with the Canvas API and pdf-lib inside the browser tab. Aspect ratios are pure arithmetic, so they need no file at all.',
         'That also means there is no file size limit beyond your own memory, and the tools keep working after the page has loaded, even offline.'
       ]
     }
@@ -215,6 +215,129 @@ module.exports = {
       ]
     },
 
+    {
+      slug: 'sales-tax-calculator',
+      name: 'Sales Tax Calculator',
+      short: 'US state and Canadian provincial sales tax, before or after tax.',
+      cat: 'calculators',
+      icon: 'receipt',
+      title: 'Sales Tax Calculator — US States & Canadian Provinces',
+      desc: 'Add US state or Canadian provincial sales tax to a price, or work backwards from a tax-inclusive total, with combined state/county rates for the US and GST/HST/PST for Canada.',
+      lede: 'Sales tax in North America is a patchwork: US rates combine state and county, Canadian provinces use GST, HST or PST, and Quebec layers two taxes. Pick your state or province and the calculator applies the combined rate — or reverse it when you only have the final price.',
+      howto: [
+        'Pick a US state or a Canadian province.',
+        'Enter the price before tax, or the total after tax.',
+        'Read the tax amount, the rate used and the taxable base.'
+      ],
+      formula: 'total = price × (1 + rate)  ·  price = total ÷ (1 + rate)',
+      examples: [
+        { q: '$120 in California (7.25%)', a: '$8.70 tax, $128.70 total' },
+        { q: '$100 in Ontario (13% HST)', a: '$13 tax, $113 total' }
+      ],
+      faq: [
+        { q: 'Why is the US rate different from the listed state rate?', a: 'US totals usually combine state and local (county/city) rates. The combined rate is what you actually pay.' },
+        { q: 'What do GST, HST and PST mean in Canada?', a: 'GST is the federal 5% tax. HST combines GST with provincial tax (Ontario 13%, Maritimes 15%). PST is a separate provincial tax added on top of GST in Quebec, BC and Saskatchewan.' },
+        { q: 'Can I reverse a tax-inclusive price?', a: 'Yes — switch to “total known” mode and the calculator divides by (1 + rate) to recover the pre-tax amount.' }
+      ]
+    },
+    {
+      slug: 'loan-calculator',
+      name: 'Loan & Mortgage Calculator',
+      short: 'Monthly payment, total interest and an amortization schedule.',
+      cat: 'calculators',
+      icon: 'coins',
+      title: 'Loan & Mortgage Calculator — Payment & Amortization',
+      desc: 'Work out the monthly payment for a fixed-rate loan or mortgage, see total interest over the life of the loan, and view a year-by-year amortization schedule showing principal versus interest.',
+      lede: 'A monthly payment is easy to quote and hard to compare, because interest, term and down payment all move it. Enter the amount, rate and term and you get the payment, the total you repay, and a schedule that shows how much of each payment is principal versus interest.',
+      howto: [
+        'Enter the loan amount, annual rate and term in years.',
+        'Optionally add a down payment and extra monthly principal.',
+        'Read the payment, total interest and the amortization table.'
+      ],
+      formula: 'M = P × i ÷ (1 − (1 + i)^(−n)), where i = monthly rate and n = number of months',
+      examples: [
+        { q: '$300,000 at 6.5% for 30 years', a: '$1,896 a month, $382,633 total interest' }
+      ],
+      faq: [
+        { q: 'Why is the first payment mostly interest?', a: 'Interest is charged on the outstanding balance. Early in the loan the balance is nearly the full amount, so most of each payment covers interest.' },
+        { q: 'Does an extra payment shorten the term?', a: 'Yes. Paying $200 extra a month on a 30-year loan can cut years off the term and tens of thousands off the interest.' },
+        { q: 'Are these numbers including taxes and insurance?', a: 'No. This is principal and interest only; lenders quote P&I plus taxes, insurance and PMI separately.' }
+      ]
+    },
+    {
+      slug: 'gpa-calculator',
+      name: 'GPA Calculator',
+      short: 'Grade point average from letter grades and credits.',
+      cat: 'calculators',
+      icon: 'star',
+      title: 'GPA Calculator — Weighted & Unweighted',
+      desc: 'Calculate a grade point average from letter grades and credit hours, weighted or unweighted, on the standard 4.0 scale, with a running tally you can keep updating.',
+      lede: 'A GPA is a credit-weighted average of letter grades. Enter each course with its grade and credits and the calculator does the weighting — unweighted keeps every course at 4.0 scale, weighted adds a point for honours and AP courses.',
+      howto: [
+        'Enter each course grade, credit hours and whether it is weighted.',
+        'Add or remove rows as your term changes.',
+        'Read the GPA on both the weighted and unweighted scales.'
+      ],
+      formula: 'GPA = Σ(grade points × credits) ÷ Σ(credits)',
+      examples: [
+        { q: 'A (4.0) × 3 credits + B+ (3.3) × 4 credits', a: 'GPA 3.63' }
+      ],
+      faq: [
+        { q: 'What is the difference between weighted and unweighted GPA?', a: 'Unweighted caps every grade at 4.0. Weighted adds roughly one point per honours/AP course, so an A in AP Chemistry can count as 5.0.' },
+        { q: 'How are plus and minus graded?', a: 'Commonly A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, and so on. Some schools use slightly different tables.' },
+        { q: 'Do pass/fail courses count?', a: 'Usually not toward GPA — they count toward credits and progress only.' }
+      ]
+    },
+    {
+      slug: 'number-to-words',
+      name: 'Number to Words',
+      short: '1234.56 → One thousand two hundred thirty-four and 56/100.',
+      cat: 'calculators',
+      icon: 'type',
+      title: 'Number to Words — Cheque Amounts',
+      desc: 'Convert a number into English words the way banks write them on cheques, with the fraction written as “and 56/100” for legal-style amounts.',
+      lede: 'Cheques need the amount in words because numbers can be altered and words cannot. Enter the figure and you get the legal-style wording, including the “and XX/100” cents fraction used on US and Canadian cheques.',
+      howto: [
+        'Enter the amount, including cents.',
+        'Read the amount in words, cheque-style.',
+        'Copy it straight onto the cheque or invoice.'
+      ],
+      formula: 'Ones, tens and hundreds are grouped; cents are written as a fraction over 100.',
+      examples: [
+        { q: '1234.56', a: 'One thousand two hundred thirty-four and 56/100' },
+        { q: '1000000', a: 'One million' }
+      ],
+      faq: [
+        { q: 'Why write cents as a fraction?', a: '“And 56/100” is the legal wording on US and Canadian cheques; it removes any ambiguity about the amount.' },
+        { q: 'Does it handle negative amounts?', a: 'Yes — negatives are written as “Negative …” or “Minus …” so the sign survives the translation.' },
+        { q: 'How large a number does it handle?', a: 'Up to the trillions and beyond, with proper grouping into thousands, millions and billions.' }
+      ]
+    },
+    {
+      slug: 'unit-price-calculator',
+      name: 'Unit Price Calculator',
+      short: 'Price per ounce, litre or item — which size is actually cheaper?',
+      cat: 'calculators',
+      icon: 'scale',
+      title: 'Unit Price Calculator — Compare Package Sizes',
+      desc: 'Compare the price per ounce, litre, kilogram or item across two packages, so a bigger box is only a bargain when its unit price actually is lower.',
+      lede: 'Supermarket sizes are engineered to make unit comparison hard. Enter two packages — price, quantity and unit — and the calculator puts both on the same per-unit footing, including the savings if you switch.',
+      howto: [
+        'Enter the price and quantity of each package.',
+        'Pick the unit you want to compare in.',
+        'Read both unit prices and the difference.'
+      ],
+      formula: 'unit price = price ÷ quantity',
+      examples: [
+        { q: '500 ml for $2.50 vs 1 L for $4.20', a: '$5.00/L vs $4.20/L — the 1 L bottle is cheaper' }
+      ],
+      faq: [
+        { q: 'Should I compare per ounce or per 100 ml?', a: 'Either works as long as both packages use the same unit. Per 100 ml or per litre is common in Canada; per ounce in the US.' },
+        { q: 'Does a bigger package always cost less per unit?', a: 'No — stores use size to hide price increases. Always check the unit price.' },
+        { q: 'What about items sold per item rather than weight?', a: 'Pick “per item” as the unit and the calculator compares price per single unit.' }
+      ]
+    },
+
     /* ---------------- converters ---------------- */
     {
       slug: 'length-converter',
@@ -358,6 +481,105 @@ module.exports = {
         { q: 'Is a US cup the same as a metric cup?', a: 'No. A US cup is 236.6 ml, a metric cup is 250 ml, and a UK cup is 284.1 ml.' },
         { q: 'How many tablespoons are in a cup?', a: '16 US tablespoons. An Australian cup is 250 ml, or 12½ tablespoons of 20 ml each.' },
         { q: 'Can I convert cups to grams directly?', a: 'Not without knowing the ingredient. A cup of flour is about 120 g; a cup of sugar about 200 g.' }
+      ]
+    },
+
+    {
+      slug: 'fuel-economy-converter',
+      name: 'Fuel Economy Converter',
+      short: 'mpg ↔ L/100km ↔ km/L, plus the cost of a trip.',
+      cat: 'converters',
+      icon: 'gauge',
+      title: 'Fuel Economy Converter — MPG & L/100km',
+      desc: 'Convert between US mpg, UK mpg, L/100km and km/L, then work out the fuel cost for a trip at today’s price per litre or gallon.',
+      lede: 'The US measures fuel economy in miles per gallon, Canada in litres per 100 km, and the UK in its own larger gallon. This converter moves between all four and adds a trip-cost estimate, so a vehicle listing from across the border can be compared honestly.',
+      howto: [
+        'Enter the economy figure, choosing its unit.',
+        'Enter the trip distance and the fuel price.',
+        'Read every other unit plus the estimated fuel cost.'
+      ],
+      formula: 'L/100km = 235.214583 ÷ mpg (US)  ·  km/L = 100 ÷ (L/100km)',
+      examples: [
+        { q: '30 US mpg', a: '7.84 L/100km (12.75 km/L)' }
+      ],
+      faq: [
+        { q: 'Why is UK mpg different from US mpg?', a: 'A UK gallon is 4.546 L, a US gallon 3.785 L. The same car returns about 20% more UK mpg than US mpg.' },
+        { q: 'Is higher mpg better, or lower L/100km?', a: 'Higher mpg and km/L are better; lower L/100km is better. The units move in opposite directions.' },
+        { q: 'How accurate is the trip cost?', a: 'It assumes constant fuel economy. Real-world figures on short trips can be 20–30% worse than the listed rating.' }
+      ]
+    },
+    {
+      slug: 'file-size-converter',
+      name: 'File Size Converter',
+      short: 'KB, MB, GB, TB — binary or decimal, both spelled out.',
+      cat: 'converters',
+      icon: 'file',
+      title: 'File Size Converter — KB, MB & GB',
+      desc: 'Convert between bytes, KB, MB, GB and TB using either the binary (1024) or decimal (1000) convention, so a “500 MB” download is never mistaken for a 500 MiB one.',
+      lede: 'File sizes come in two spellings: drive makers use 1000-based GB, operating systems often report 1024-based GiB. This converter shows both for every entry, so a mismatch between the label and what you see is easy to explain.',
+      howto: [
+        'Enter the size.',
+        'Pick the convention you are reading (1000 or 1024).',
+        'Read every other unit in both conventions.'
+      ],
+      formula: 'decimal: 1 kB = 1000 B  ·  binary: 1 KiB = 1024 B',
+      examples: [
+        { q: '1 GB', a: '1,000,000,000 B decimal · 1,073,741,824 B binary (0.93 GiB)' }
+      ],
+      faq: [
+        { q: 'Why does my 500 GB drive show 465 GB?', a: 'The drive is 500 GB decimal; Windows reports 1024-based GiB, which is about 465.' },
+        { q: 'What do kB, KiB and KB mean?', a: 'kB is strictly 1000 bytes; KiB is 1024. In practice Windows labels 1024-based sizes as “KB”, which causes the confusion.' },
+        { q: 'Which convention does my phone use?', a: 'iOS reports decimal sizes; Android varies by maker. When in doubt, compare in bytes.' }
+      ]
+    },
+    {
+      slug: 'roman-numeral-converter',
+      name: 'Roman Numeral Converter',
+      short: '1987 → MCMLXXXVII and back.',
+      cat: 'converters',
+      icon: 'hash',
+      title: 'Roman Numeral Converter — To & From',
+      desc: 'Convert integers to Roman numerals and Roman numerals back to integers, with the subtractive rules (IV, IX, XL, XC, CD, CM) validated.',
+      lede: 'Roman numerals survive on clocks, credits and building cornerstones. This converter handles the subtractive notation correctly — IV is 4, not IIII — and validates malformed input rather than guessing.',
+      howto: [
+        'Enter a number for numerals, or a numeral for a number.',
+        'Read the conversion in the other direction.',
+        'Malformed numerals are flagged, not guessed.'
+      ],
+      formula: 'Values add left to right; a smaller value before a larger one subtracts (IV = 5 − 1).',
+      examples: [
+        { q: '1987', a: 'MCMLXXXVII' },
+        { q: 'MCMXCIV', a: '1994' }
+      ],
+      faq: [
+        { q: 'Why is 4 written IV and not IIII?', a: 'Subtractive notation keeps numerals short; IIII appears only on clock faces, a traditional exception.' },
+        { q: 'What is the largest number it handles?', a: '3999 — MMMCMXCIX. Larger values needed vinculum notation, which is no longer in common use.' },
+        { q: 'Does it accept lowercase?', a: 'Yes, and mixed case; numerals are case-insensitive.' }
+      ]
+    },
+    {
+      slug: 'morse-code-translator',
+      name: 'Morse Code Translator',
+      short: 'Text ↔ Morse, with letters separated by spaces.',
+      cat: 'converters',
+      icon: 'list',
+      title: 'Morse Code Translator — Text & Morse',
+      desc: 'Translate text to Morse code and Morse code back to text, with letters separated by spaces and words by slashes, using the ITU standard alphabet.',
+      lede: 'Morse still appears in aviation, amateur radio and the occasional tattoo. This translator uses the ITU alphabet, separates letters with spaces and words with “/”, and handles accented letters through their plain equivalents.',
+      howto: [
+        'Type text for Morse, or Morse for text.',
+        'Letters are space-separated; words use “/”.',
+        'Read the translation in the other direction.'
+      ],
+      formula: 'Each letter maps to a dot/dash sequence; letters are separated by a single space.',
+      examples: [
+        { q: 'SOS', a: '... --- ...' },
+        { q: 'HELLO WORLD', a: '.... . .-.. .-.. --- / .-- --- .-. .-.. -..' }
+      ],
+      faq: [
+        { q: 'Why does my Morse come out run together?', a: 'Letters must be separated by a space; without it the decoder cannot tell where one letter ends.' },
+        { q: 'Is there an SOS distress pattern?', a: 'Yes — three short, three long, three short: ... --- ...' },
+        { q: 'What about numbers and punctuation?', a: 'Numbers have their own codes; common punctuation is covered, accented letters fall back to their plain form.' }
       ]
     },
 
@@ -508,6 +730,55 @@ module.exports = {
       ]
     },
 
+    {
+      slug: 'date-details',
+      name: 'Date Details',
+      short: 'Weekday, day of year, week number and days remaining.',
+      cat: 'datetime',
+      icon: 'calendar',
+      title: 'Date Details — Weekday, Day of Year & Week Number',
+      desc: 'Look up the weekday, day of the year, ISO week number and days remaining in the year for any date, including leap-year handling.',
+      lede: 'A date carries more than its calendar position: it sits on a weekday, a day-of-year count and an ISO week. This tool unpacks all of it, which matters for deadlines, fiscal calendars and “day 312 of 365” style planning.',
+      howto: [
+        'Pick or type a date.',
+        'Read the weekday, day of year and week number.',
+        'Check days remaining in the year, leap years included.'
+      ],
+      formula: 'Day of year counts from 1 January; ISO week starts on Monday and week 1 contains the year’s first Thursday.',
+      examples: [
+        { q: '29 November 2026', a: 'Sunday, day 333, week 48' }
+      ],
+      faq: [
+        { q: 'Why is the ISO week number different from the calendar week?', a: 'ISO weeks start on Monday and week 1 is the week containing the year’s first Thursday, so late December can belong to week 1 of the next year.' },
+        { q: 'How many days are in 2028?', a: '366 — 2028 is a leap year because it divides by 4 and is not a century year.' },
+        { q: 'What is day 0?', a: 'There is none: day of year starts at 1 on 1 January.' }
+      ]
+    },
+    {
+      slug: 'zodiac-sign-calculator',
+      name: 'Zodiac Sign Calculator',
+      short: 'The sun sign for any birth date.',
+      cat: 'datetime',
+      icon: 'star',
+      title: 'Zodiac Sign Calculator — Sun Sign by Date',
+      desc: 'Find the Western zodiac sun sign for any birth date, including the exact cusp dates when the sign changes, plus a table of all twelve signs and their date ranges.',
+      lede: 'The sun sign is fixed by the birth date alone: the sun sits in each sign for roughly a month, changing on the same four dates every year. Enter a date and you get the sign, its date range and the element and quality traditionally attached to it.',
+      howto: [
+        'Enter the birth date.',
+        'Read the sun sign and its exact date range.',
+        'Compare against the full twelve-sign table.'
+      ],
+      formula: 'Sign boundaries fall on roughly the same Gregorian dates every year (±1 day).',
+      examples: [
+        { q: '14 February', a: 'Aquarius (20 Jan – 18 Feb)' }
+      ],
+      faq: [
+        { q: 'Why do cusp dates shift by a day?', a: 'The sun crosses the boundary on a slightly different Gregorian date each year, so cusp tables list approximate ranges.' },
+        { q: 'Is the sun sign the whole horoscope?', a: 'No — astrologers also use the moon, rising sign and planet positions. The sun sign is the headline.' },
+        { q: 'Do zodiac signs match the actual constellations?', a: 'No. The signs are seasonal 30° slices; precession has drifted the constellations out of alignment since the system was fixed.' }
+      ]
+    },
+
     /* ---------------- text ---------------- */
     {
       slug: 'word-counter',
@@ -651,6 +922,31 @@ module.exports = {
         { q: 'What is lorem ipsum?', a: 'Latin-like filler derived from Cicero’s De Finibus, used in typesetting since the 1500s.' },
         { q: 'Why not use real text?', a: 'Readers stop judging the layout and start reading the content instead.' },
         { q: 'Can I get HTML output?', a: 'Yes, enable HTML to wrap each paragraph in <p> tags.' }
+      ]
+    },
+
+    {
+      slug: 'text-diff',
+      name: 'Text Diff',
+      short: 'Line-by-line differences between two texts.',
+      cat: 'text',
+      icon: 'edit',
+      title: 'Text Diff — Compare Two Texts',
+      desc: 'Compare two texts line by line, see added, removed and changed lines in a colour-coded table, and copy the changed lines only.',
+      lede: 'Comparing two versions of a document by eye fails past a few lines. This diff runs entirely in the page: paste the old and new text and you get a line-by-line table marking what was added, removed or kept.',
+      howto: [
+        'Paste the original text and the revised text.',
+        'Read the diff table: added, removed and unchanged lines.',
+        'Copy the changed lines if that is all you need.'
+      ],
+      formula: 'Lines are aligned greedily; unmatched lines show as removed (old) or added (new).',
+      examples: [
+        { q: '“Hello world” vs “Hello there”', a: '1 line removed, 1 line added' }
+      ],
+      faq: [
+        { q: 'Why do small edits show as remove + add pairs?', a: 'Line-based diff cannot split a line, so a one-word change is a removed line and an added line.' },
+        { q: 'Is my text uploaded?', a: 'No. The comparison runs in your browser; nothing is sent anywhere.' },
+        { q: 'Does it handle very large texts?', a: 'Yes, up to memory limits; a few thousand lines is instant.' }
       ]
     },
 
@@ -800,6 +1096,127 @@ module.exports = {
       ]
     },
 
+    {
+      slug: 'hash-generator',
+      name: 'Hash Generator',
+      short: 'SHA-1, SHA-256, SHA-384 and SHA-512 digests, via WebCrypto.',
+      cat: 'developer',
+      icon: 'hash',
+      title: 'Hash Generator — SHA Digests in Your Browser',
+      desc: 'Generate SHA-1, SHA-256, SHA-384 or SHA-512 hashes of any text using the browser’s native WebCrypto API, with hex and base64 output.',
+      lede: 'Hashing should never require an account or an API key. This tool uses the same WebCrypto primitives any local script would, so a password never leaves the tab and the digest is computed where you typed it.',
+      howto: [
+        'Type or paste the text to hash.',
+        'Pick the algorithm and the output format.',
+        'Read the digest and copy it.'
+      ],
+      formula: 'SHA-2 family: the digest is a one-way, fixed-length fingerprint of the input.',
+      examples: [
+        { q: 'SHA-256 of “hello”', a: '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824' }
+      ],
+      faq: [
+        { q: 'Is SHA-1 safe to use?', a: 'No longer for security purposes — collisions are practical. Use SHA-256 or stronger for anything security-sensitive.' },
+        { q: 'Can a hash be reversed?', a: 'No. Hashes are one-way; the only way back is brute-forcing candidate inputs.' },
+        { q: 'Why do hashes of the same text match everywhere?', a: 'Standardized algorithms are deterministic: the same input always produces the same digest.' }
+      ]
+    },
+    {
+      slug: 'jwt-decoder',
+      name: 'JWT Decoder',
+      short: 'Decode a JSON Web Token’s header and payload.',
+      cat: 'developer',
+      icon: 'code',
+      title: 'JWT Decoder — Header & Payload',
+      desc: 'Paste a JSON Web Token and read its header and payload decoded, with expiry claims checked and base64url errors flagged.',
+      lede: 'A JWT is three base64url segments: header, payload and signature. Only the first two are decodable without the secret; this tool decodes them, shows the claims as readable JSON and flags expired tokens.',
+      howto: [
+        'Paste the token, signature included.',
+        'Read the decoded header and payload.',
+        'Check the exp claim against the current time.'
+      ],
+      formula: 'JWT = base64url(header) . base64url(payload) . base64url(signature)',
+      examples: [
+        { q: 'A token with exp 1764720000', a: 'Decoded claims plus “expires 2025-12-02” status' }
+      ],
+      faq: [
+        { q: 'Can this forge or verify signatures?', a: 'No — decoding is read-only. Verification needs the secret or public key and is deliberately not attempted here.' },
+        { q: 'Why is my token flagged expired?', a: 'The exp claim is a Unix timestamp in seconds; the tool compares it with the current time when present.' },
+        { q: 'Is pasting a token safe?', a: 'Yes — decoding happens locally, but avoid pasting live bearer tokens into any public page out of habit.' }
+      ]
+    },
+    {
+      slug: 'color-contrast-checker',
+      name: 'Color Contrast Checker',
+      short: 'WCAG AA/AAA pass or fail for any two colors.',
+      cat: 'developer',
+      icon: 'search',
+      title: 'Color Contrast Checker — WCAG AA & AAA',
+      desc: 'Enter foreground and background colors and check them against WCAG AA and AAA contrast requirements, with the ratio and the failing threshold spelled out.',
+      lede: 'WCAG requires 4.5:1 contrast for body text and 3:1 for large text. This checker computes the ratio from your two colors, judges AA and AAA, and says which threshold failed so the fix is obvious.',
+      howto: [
+        'Enter the foreground and background colors.',
+        'Pick the text size you are checking.',
+        'Read the ratio and the AA/AAA verdicts.'
+      ],
+      formula: 'ratio = (L1 + 0.05) ÷ (L2 + 0.05), with L the WCAG relative luminance.',
+      examples: [
+        { q: '#777 on #fff', a: '4.48:1 — fails AA for body text by 0.02' }
+      ],
+      faq: [
+        { q: 'What counts as large text?', a: 'WCAG large text is 18pt (24px) regular or 14pt (18.66px) bold — the 3:1 threshold applies there.' },
+        { q: 'Why is my dark-on-dark pair failing?', a: 'Low luminance difference means low ratio; darken one side or lighten the other until the ratio passes.' },
+        { q: 'Does AA mean accessible?', a: 'AA is a floor, not a guarantee — non-text contrast, focus states and motor accessibility matter too.' }
+      ]
+    },
+    {
+      slug: 'number-base-converter',
+      name: 'Number Base Converter',
+      short: 'Binary, octal, decimal, hex — and any base 2–36.',
+      cat: 'developer',
+      icon: 'code',
+      title: 'Number Base Converter — Any Base 2–36',
+      desc: 'Convert integers between binary, octal, decimal, hexadecimal and any custom base from 2 to 36, with signed and unsigned interpretation for hex.',
+      lede: 'Base conversion is parseInt and toString in one step, but the edge cases — leading zeros, sign extension and bases above 16 — are where mistakes hide. This converter shows every common base at once and flags malformed input.',
+      howto: [
+        'Enter the number in its own base.',
+        'Read every other base, plus signed hex if wanted.',
+        'Malformed digits are flagged, not truncated.'
+      ],
+      formula: 'value = Σ(digit × base^position), digits 0–9 then A–Z.',
+      examples: [
+        { q: '255', a: '11111111₂ · 377₈ · FF₁₆' }
+      ],
+      faq: [
+        { q: 'Why is 0x10 equal to 16?', a: 'Hexadecimal is base 16: 1×16 + 0 = 16.' },
+        { q: 'What is the largest base supported?', a: '36 — digits 0–9 then A–Z; beyond that needs custom alphabets.' },
+        { q: 'Why does 0b and 0x appear in some languages?', a: 'Those prefixes mark the base for the parser: 0b binary, 0o octal, 0x hex.' }
+      ]
+    },
+    {
+      slug: 'password-strength-checker',
+      name: 'Password Strength Checker',
+      short: 'Entropy estimate and crack-time guess, locally.',
+      cat: 'developer',
+      icon: 'lock',
+      title: 'Password Strength Checker — Entropy & Crack Time',
+      desc: 'Estimate password strength from length and character classes with an entropy model, guessing online and offline attack speeds, without ever storing or transmitting the password.',
+      lede: 'Strength is entropy, not a coloured bar: length multiplies the keyspace, each character class widens it. This checker estimates bits of entropy from the classes present and translates them into realistic crack-time guesses.',
+      howto: [
+        'Type the password — it stays in the page.',
+        'Read the entropy estimate and guess times.',
+        'See which classes are missing and would raise it.'
+      ],
+      formula: 'entropy ≈ length × log₂(keyspace); keyspace grows with each class present.',
+      examples: [
+        { q: 'Tr0ub4dor&3', a: '~72 bits by brute force — but it is a famous example word, so dictionary attacks guess it far faster' }
+      ],
+      faq: [
+        { q: 'Why is a long passphrase stronger than a short odd symbol?', a: 'Length multiplies the keyspace by ~6.6 per word for English passphrases; a single symbol adds under 5 bits.' },
+        { q: 'Does this store my password?', a: 'No. The estimate is computed in the page and the value is never sent or persisted.' },
+        { q: 'What are realistic attack speeds?', a: 'Online attempts throttled to ~100/s; offline GPU rigs reach ~10¹¹/s, which is why 40+ bits is the practical floor.' }
+      ]
+    },
+
     /* ---------------- image ---------------- */
     {
       slug: 'image-compressor',
@@ -920,6 +1337,30 @@ module.exports = {
         { q: 'Does the image need to be square?', a: 'It is center-cropped if not; a square source gives the best result.' },
         { q: 'What is an ICO file?', a: 'A container holding several bitmap sizes, used by Windows and older browsers.' },
         { q: 'Where do the files go?', a: 'Site root: favicon.ico, plus the PNGs referenced by <link rel="icon">.' }
+      ]
+    },
+    {
+      slug: 'aspect-ratio-calculator',
+      name: 'Aspect Ratio Calculator',
+      short: '16:9, 4:3, 1:1 — match any frame to any size.',
+      cat: 'image',
+      icon: 'resize',
+      title: 'Aspect Ratio Calculator — Resize to Any Ratio',
+      desc: 'Calculate the aspect ratio of any dimensions, then scale to a target ratio or a target width/height while keeping proportions, with common preset ratios for video and print.',
+      lede: 'Aspect ratio is width ÷ height reduced to its simplest form: 1920×1080 is 16:9, not 2:1. This calculator reduces any dimensions to their ratio, scales to a target ratio, and lists the common presets — video, print and social — so resizing never distorts.',
+      howto: [
+        'Enter the original width and height.',
+        'Pick a preset ratio or enter your own.',
+        'Read the scaled dimensions and the crop option.'
+      ],
+      formula: 'ratio = gcd-reduced (width : height); scaled = target × (width ÷ height).',
+      examples: [
+        { q: '1920 × 1080', a: '16:9 — fits 4:3 only by cropping' }
+      ],
+      faq: [
+        { q: 'What is the difference between resize and crop?', a: 'Resize scales the whole frame (letterboxing if ratios differ); crop fills the target by cutting the overflow. Both are shown.' },
+        { q: 'Why does 1920×1080 equal 16:9?', a: 'Both divide by 120: 1920÷120 = 16, 1080÷120 = 9.' },
+        { q: 'Which ratio is Instagram’s square?', a: '1:1 — 1080×1080. Stories are 9:16 (1080×1920).' }
       ]
     },
     {

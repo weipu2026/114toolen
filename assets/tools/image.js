@@ -591,4 +591,65 @@
       draw();
     }
   };
+
+  /* ---- aspect ratio ---- */
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  T['aspect-ratio-calculator'] = {
+    fields: [
+      { name: 'width', type: 'number', label: 'Width (px)', value: 1920, step: 1, min: 1, half: true },
+      { name: 'height', type: 'number', label: 'Height (px)', value: 1080, step: 1, min: 1, half: true },
+      {
+        name: 'target', type: 'select', label: 'Scale to', value: '16:9',
+        options: [
+          { value: '1:1', label: '1:1 — square' },
+          { value: '4:3', label: '4:3 — classic' },
+          { value: '3:2', label: '3:2 — photo' },
+          { value: '16:9', label: '16:9 — video/HD' },
+          { value: '21:9', label: '21:9 — cinema' },
+          { value: '9:16', label: '9:16 — story' }
+        ]
+      },
+      {
+        name: 'fit', type: 'select', label: 'How to fit', value: 'fit',
+        options: [{ value: 'fit', label: 'Fit (letterbox, keep all pixels)' }, { value: 'crop', label: 'Crop (fill, cut the overflow)' }]
+      }
+    ],
+    compute: function (v) {
+      var a = A();
+      if (!(v.width > 0) || !(v.height > 0)) return { note: { text: 'Both dimensions must be greater than zero.', warn: true } };
+      var g = gcd(v.width, v.height);
+      var ratio = (v.width / g) + ':' + (v.height / g);
+      var t = v.target.split(':');
+      var tw = +t[0], th = +t[1];
+      var scaled, crop;
+      if (v.fit === 'crop') {
+        var s = Math.max(v.width / tw, v.height / th);
+        scaled = [Math.round(tw * s), Math.round(th * s)];
+      } else {
+        var s2 = Math.min(v.width / tw, v.height / th);
+        scaled = [Math.round(tw * s2), Math.round(th * s2)];
+      }
+      var srcRatio = v.width / v.height, tgtRatio = tw / th;
+      crop = v.fit === 'crop'
+        ? [Math.round(v.width), Math.round(v.width / tgtRatio)]
+        : [Math.round(v.height * tgtRatio), Math.round(v.height)];
+      return {
+        primary: [{
+          label: 'Aspect ratio',
+          value: ratio,
+          sub: v.width + ' × ' + v.height + ' reduces to ' + ratio + ' (÷ ' + g + ')'
+        }],
+        rows: [
+          { label: 'Scaled to ' + v.target, value: scaled[0] + ' × ' + scaled[1] + ' px' },
+          { label: 'Crop to ' + v.target, value: crop[0] + ' × ' + crop[1] + ' px' },
+          { label: 'Ratio difference', value: a.fmt(Math.abs(srcRatio - tgtRatio), 3) + ' (' + (srcRatio > tgtRatio ? 'wider' : 'taller') + ' than target)' }
+        ],
+        note: {
+          text: v.fit === 'crop'
+            ? 'Crop fills the target ratio by cutting the overflow — pixels are lost on one axis.'
+            : 'Fit scales the whole frame into the target ratio — the shorter axis gets letterboxed.'
+        }
+      };
+    }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
