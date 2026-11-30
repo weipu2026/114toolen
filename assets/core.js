@@ -87,6 +87,23 @@
     return p.then(function (ok) { toast(ok ? 'Copied' : 'Press Ctrl+C to copy'); return ok; });
   }
 
+  /* flash a copy button into a success state, then restore it */
+  function wireCopy(btn, text) {
+    btn.addEventListener('click', function () {
+      copy(text).then(function (ok) {
+        if (!ok || btn.classList.contains('copied')) return;
+        var label = btn.textContent;
+        btn.classList.add('copied');
+        btn.textContent = 'Copied ✓';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = label;
+        }, 1200);
+      });
+    });
+  }
+
   function downloadBlob(blob, filename) {
     var url = URL.createObjectURL(blob);
     var a = el('a');
@@ -281,10 +298,7 @@
 
     // actions row
     if (def.actions && def.actions.length) {
-      var bar = el('div', 'stack');
-      bar.style.display = 'flex';
-      bar.style.gap = '10px';
-      bar.style.flexWrap = 'wrap';
+      var bar = el('div', 'actions');
       def.actions.forEach(function (a) {
         var b = el('button', 'btn btn-ghost btn-sm');
         b.type = 'button';
@@ -413,7 +427,7 @@
           var b = el('button', 'btn btn-ghost btn-sm');
           b.type = 'button';
           b.textContent = 'Copy';
-          b.addEventListener('click', function () { copy(String(p.value)); });
+          wireCopy(b, String(p.value));
           head.appendChild(b);
         }
         card.appendChild(head);
@@ -465,7 +479,7 @@
       var ok = el('span', 'k'); ok.textContent = res.output.label || 'Output';
       var ob = el('button', 'btn btn-ghost btn-sm');
       ob.type = 'button'; ob.textContent = 'Copy';
-      ob.addEventListener('click', function () { copy(res.output.value || ''); });
+      wireCopy(ob, res.output.value || '');
       oh.appendChild(ok); oh.appendChild(ob);
       var ta = el('textarea');
       ta.readOnly = true;
