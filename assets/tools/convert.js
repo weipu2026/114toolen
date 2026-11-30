@@ -324,7 +324,7 @@
   }
   function fromRoman(s) {
     s = s.trim().toUpperCase();
-    if (!/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s)) return null;
+    if (!s || !/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s)) return null;
     var total = 0;
     for (var i = 0; i < ROMAN_MAP.length; i++) {
       while (s.indexOf(ROMAN_MAP[i][1]) === 0) { total += ROMAN_MAP[i][0]; s = s.slice(ROMAN_MAP[i][1].length); }

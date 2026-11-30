@@ -559,7 +559,11 @@
       }
 
       async function doMerge() {
-        if (!root.PDFLib) { api.toast('PDF engine not loaded'); return; }
+        if (!root.PDFLib) {
+          api.renderResults(out, { note: { text: 'Loading the PDF engine…' } });
+          try { await api.loadScript('/assets/vendor/pdf-lib.min.js'); }
+          catch (e) { api.renderResults(out, { note: { text: 'Could not load the PDF engine. Check your connection and retry.', warn: true } }); return; }
+        }
         api.renderResults(out, { note: { text: 'Merging…' } });
         try {
           var merged = await root.PDFLib.PDFDocument.create();
@@ -621,18 +625,17 @@
       var ratio = (v.width / g) + ':' + (v.height / g);
       var t = v.target.split(':');
       var tw = +t[0], th = +t[1];
-      var scaled, crop;
-      if (v.fit === 'crop') {
-        var s = Math.max(v.width / tw, v.height / th);
-        scaled = [Math.round(tw * s), Math.round(th * s)];
-      } else {
-        var s2 = Math.min(v.width / tw, v.height / th);
-        scaled = [Math.round(tw * s2), Math.round(th * s2)];
-      }
       var srcRatio = v.width / v.height, tgtRatio = tw / th;
-      crop = v.fit === 'crop'
+      // Largest target-ratio rectangle that fits inside the source: keep the full
+      // height when the source is wider than the target, the full width otherwise.
+      var crop = srcRatio > tgtRatio
+        ? [Math.round(v.height * tgtRatio), Math.round(v.height)]
+        : [Math.round(v.width), Math.round(v.width / tgtRatio)];
+      // Letterbox canvas: keeps every original pixel, padding the short side.
+      var pad = srcRatio > tgtRatio
         ? [Math.round(v.width), Math.round(v.width / tgtRatio)]
         : [Math.round(v.height * tgtRatio), Math.round(v.height)];
+      var scaled = v.fit === 'crop' ? crop : pad;
       return {
         primary: [{
           label: 'Aspect ratio',
@@ -640,9 +643,9 @@
           sub: v.width + ' × ' + v.height + ' reduces to ' + ratio + ' (÷ ' + g + ')'
         }],
         rows: [
-          { label: 'Scaled to ' + v.target, value: scaled[0] + ' × ' + scaled[1] + ' px' },
-          { label: 'Crop to ' + v.target, value: crop[0] + ' × ' + crop[1] + ' px' },
-          { label: 'Ratio difference', value: a.fmt(Math.abs(srcRatio - tgtRatio), 3) + ' (' + (srcRatio > tgtRatio ? 'wider' : 'taller') + ' than target)' }
+          { label: (v.fit === 'crop' ? 'Cropped size' : 'Letterbox canvas') + ' for ' + v.target, value: scaled[0] + ' × ' + scaled[1] + ' px' },
+          { label: 'Crop to ' + v.target + ' (largest area)', value: crop[0] + ' × ' + crop[1] + ' px' },
+          { label: 'Ratio difference', value: a.fmt(Math.abs(srcRatio - tgtRatio), 3) + ' (' + (srcRatio > tgtRatio ? 'wider' : srcRatio < tgtRatio ? 'taller' : 'same') + ' than target)' }
         ],
         note: {
           text: v.fit === 'crop'

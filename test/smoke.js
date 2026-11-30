@@ -144,7 +144,8 @@ expect('color-contrast-checker', { fg: '777777', bg: 'ffffff', size: 'body' }, '
 expect('color-contrast-checker', { fg: '000000', bg: 'ffffff', size: 'body' }, 'black on white', o => o.rows[0].value === 'Pass' && o.rows[1].value === 'Pass');
 expect('number-base-converter', { value: '255', from: '10', to: '16' }, 'FF', o => o.primary[0].value === 'FF');
 /* new tools: image */
-expect('aspect-ratio-calculator', { width: 1920, height: 1080, target: '4:3', fit: 'fit' }, '16:9 ratio', o => o.primary[0].value === '16:9' && o.rows[0].value === '1440 × 1080 px');
+expect('aspect-ratio-calculator', { width: 1920, height: 1080, target: '4:3', fit: 'fit' }, '16:9 ratio', o => o.primary[0].value === '16:9' && o.rows[0].value === '1920 × 1440 px' && o.rows[1].value === '1440 × 1080 px');
+expect('aspect-ratio-calculator', { width: 1920, height: 1080, target: '9:16', fit: 'crop' }, 'crop 9:16', o => o.rows[0].value === '608 × 1080 px' && o.rows[1].value === '608 × 1080 px');
 
 console.log(`\n${checked} computations, ${failures} failures`);
 process.exit(failures ? 1 : 0);

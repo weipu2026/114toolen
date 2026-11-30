@@ -256,13 +256,14 @@
     ['RI', 'Rhode Island', 7], ['SC', 'South Carolina', 6], ['SD', 'South Dakota', 4.2],
     ['TN', 'Tennessee', 7], ['TX', 'Texas', 6.25], ['UT', 'Utah', 4.85],
     ['VT', 'Vermont', 6], ['VA', 'Virginia', 5.3], ['WA', 'Washington', 6.5],
-    ['WV', 'West Virginia', 6], ['WI', 'Wisconsin', 5.72], ['WY', 'Wyoming', 4]
+    ['WV', 'West Virginia', 6], ['WI', 'Wisconsin', 5], ['WY', 'Wyoming', 4]
   ];
   var CA_PROVINCES = [
     ['AB', 'Alberta — GST only', 5], ['BC', 'British Columbia — GST + PST', 12],
     ['MB', 'Manitoba — GST + PST', 12], ['NB', 'New Brunswick — HST', 15],
-    ['NL', 'Newfoundland & Labrador — HST', 15], ['NS', 'Nova Scotia — HST', 15],
+    ['NL', 'Newfoundland & Labrador — HST', 15], ['NS', 'Nova Scotia — HST', 14],
     ['ON', 'Ontario — HST', 13], ['PE', 'Prince Edward Island — HST', 15],
+    ['NT', 'Northwest Territories — GST only', 5], ['NU', 'Nunavut — GST only', 5],
     ['QC', 'Quebec — GST + QST', 14.975], ['SK', 'Saskatchewan — GST + PST', 11],
     ['YT', 'Yukon — GST only', 5]
   ];
@@ -329,22 +330,25 @@
       var n = Math.round(v.years * 12);
       var i = v.rate / 100 / 12;
       if (principal <= 0) return { note: { text: 'The loan amount must exceed the down payment.', warn: true } };
+      if (n < 1) return { note: { text: 'Enter a term of at least one month.', warn: true } };
       var payment = i === 0 ? principal / n : principal * i / (1 - Math.pow(1 + i, -n));
-      var totalPay = payment * n;
+      var monthly = payment + (v.extra || 0);
       var rows = [];
-      var bal = principal, paid = 0;
-      for (var y = 1; y <= v.years; y++) {
-        var yearInterest = 0;
-        for (var mm = 0; mm < 12; mm++) {
-          var intr = bal * i;
-          yearInterest += intr;
-          bal -= (payment + (v.extra || 0)) - intr;
-          paid += payment;
+      var bal = principal, paid = 0, totalInterest = 0;
+      var yearPaid = 0, yearInterest = 0, year = 0, months = 0;
+      for (var m = 1; m <= n && bal > 0.005; m++) {
+        var intr = bal * i;
+        var apply = Math.min(monthly, bal + intr); // final payment is partial
+        bal = bal + intr - apply;
+        paid += apply; totalInterest += intr;
+        yearPaid += apply; yearInterest += intr; months++;
+        if (months === 12 || bal <= 0.005) {
+          year++;
+          rows.push([String(year), a.money(yearPaid), a.money(yearInterest), bal > 0.005 ? a.fmt(bal, 0) : '0']);
+          yearPaid = 0; yearInterest = 0; months = 0;
         }
-        rows.push([String(y), a.money(paid), a.money(yearInterest), a.fmt(bal, 0)]);
       }
-      return {
-        primary: [{
+      return {        primary: [{
           label: 'Monthly payment',
           value: a.money(payment + (v.extra || 0)),
           sub: a.money(payment) + ' principal & interest' + (v.extra > 0 ? ' + ' + a.money(v.extra) + ' extra' : '')
@@ -352,17 +356,17 @@
         rows: [
           { label: 'Borrowed', value: a.money(principal) },
           { label: 'Total repaid over the term', value: a.money(paid) },
-          { label: 'Total interest', value: a.money(paid - principal) },
-          { label: 'Interest as share of everything repaid', value: v.years > 0 ? a.fmt((paid - principal) / paid * 100, 1) + '%' : '—' }
+          { label: 'Total interest', value: a.money(totalInterest) },
+          { label: 'Interest as share of everything repaid', value: a.fmt((paid - principal) / paid * 100, 1) + '%' }
         ],
         table: v.years >= 2 ? { head: ['Year', 'Paid', 'Interest', 'Balance'], rows: rows, numeric: [1, 2, 3] } : undefined,
-        note: { text: 'Principal and interest only — lenders quote taxes, insurance and PMI separately.' }
+        note: { text: (v.extra > 0 ? 'Paid off in ' + Math.ceil(paid / monthly) + ' payments instead of ' + n + '. ' : '') + 'Principal and interest only — lenders quote taxes, insurance and PMI separately.' }
       };
     }
   };
 
   /* ---- GPA ---- */
-  var GRADES = { A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, D: 1, F: 0 };
+  var GRADES = { A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, 'D-': 0.7, F: 0 };
   T['gpa-calculator'] = {
     fields: [
       {
@@ -405,7 +409,7 @@
           { label: 'Weighted credits', value: a.int(wC) }
         ],
         note: bad.length ? { text: 'Skipped unreadable lines: ' + bad.slice(0, 3).join(', ') + (bad.length > 3 ? '…' : '') + '. Format each line as “Grade credits”, optionally “w” for weighted.', warn: true }
-          : { text: 'Common scale: A 4.0, A− 3.7, B+ 3.3, B 3.0, B− 2.7, C+ 2.3, C 2.0, C− 1.7, D 1.0, F 0.' }
+          : { text: 'Common scale: A 4.0, A− 3.7, B+ 3.3, B 3.0, B− 2.7, C+ 2.3, C 2.0, C− 1.7, D+ 1.3, D 1.0, D− 0.7, F 0.' }
       };
     }
   };
@@ -415,7 +419,7 @@
     'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen',
     'eighteen', 'nineteen'];
   var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-  var GROUPS = ['', ' thousand', ' million', ' billion', ' trillion'];
+  var GROUPS = ['', ' thousand', ' million', ' billion', ' trillion', ' quadrillion', ' quintillion'];
   function smallWords(n) {
     if (n < 20) return ONES[n];
     var t = Math.floor(n / 10), o = n % 10;
@@ -447,6 +451,7 @@
     compute: function (v) {
       var a = A();
       if (!isFinite(v.amount)) return { note: { text: 'Enter a number of zero or more.', warn: true } };
+      if (Math.abs(v.amount) >= 1e18) return { note: { text: 'Amounts of a quintillion or more exceed what this tool spells out.', warn: true } };
       var abs = Math.abs(v.amount);
       var dollars = Math.floor(abs);
       var cents = Math.round((abs - dollars) * 100);

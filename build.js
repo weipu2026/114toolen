@@ -20,10 +20,8 @@ const CAT_SCRIPT = {
   image: 'image.js'
 };
 
-const VENDOR = {
-  'qr-code-generator': ['qrcode.js'],
-  'pdf-merge': ['pdf-lib.min.js']
-};
+/* vendor libraries are lazy-loaded on first use (api.loadScript) — nothing preloaded */
+const VENDOR = {};
 
 /* ---------------- icons ---------------- */
 
@@ -133,9 +131,9 @@ function footer() {
   return `<footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-cols">
-      <div><h4>Categories</h4><ul>${cats}</ul></div>
-      <div><h4>Popular</h4><ul>${popular}</ul></div>
-      <div><h4>Site</h4><ul>
+      <div><p class="foot-h">Categories</p><ul>${cats}</ul></div>
+      <div><p class="foot-h">Popular</p><ul>${popular}</ul></div>
+      <div><p class="foot-h">Site</p><ul>
         <li><a href="/about/">About</a></li>
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/terms/">Terms</a></li>
@@ -171,7 +169,7 @@ function page({ title, desc, canonical, body, scripts = [], active, jsonld, noin
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canonical}">
+${canonical ? `<link rel="canonical" href="${canonical}">` : ''}
 ${noindex
     ? '<meta name="robots" content="noindex">'
     : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -184,7 +182,7 @@ ${noindex
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${canonical}">
+${canonical ? `<meta property="og:url" content="${canonical}">` : ''}
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -393,7 +391,7 @@ function buildTool(t) {
   };
 
   write(path.join(t.slug, 'index.html'), page({
-    title: `${t.title} — ${SITE.name}`,
+    title: `${t.title} | ${SITE.name}`,
     desc: t.desc,
     canonical: url('/' + t.slug + '/'),
     body,
@@ -452,7 +450,7 @@ function buildCategory(cat) {
   };
 
   write(path.join(cat.slug, 'index.html'), page({
-    title: `${cat.name} — ${tools.length} Free Online Tools — ${SITE.name}`,
+    title: `${cat.name} — ${tools.length} Free Online Tools | ${SITE.name}`,
     desc: cat.desc,
     canonical: url('/' + cat.slug + '/'),
     body,
@@ -494,7 +492,7 @@ function legalPage(slug, title, desc, html, seoTitle) {
     ]
   };
   write(path.join(slug, 'index.html'), page({
-    title: `${seoTitle || title} — ${SITE.name}`,
+    title: `${seoTitle || title} | ${SITE.name}`,
     desc,
     canonical: url('/' + slug + '/'),
     body,
@@ -504,7 +502,7 @@ function legalPage(slug, title, desc, html, seoTitle) {
 }
 
 function buildLegal() {
-  legalPage('about', 'About', `What ${SITE.name} is, how the tools work, and why everything runs in your browser.`, `
+  legalPage('about', 'About', `What ${SITE.name} is, how the tools work, and why every one of the ${data.tools.length} tools runs entirely in your browser with no uploads.`, `
     <p>${esc(SITE.name)} is a collection of ${data.tools.length} small, focused tools for everyday work: percentages, unit conversions, dates, text cleanup, developer utilities and image processing.</p>
     <p>Every tool runs entirely in your browser using JavaScript. There is no account system, no database and no upload endpoint. When you compress an image or merge a PDF, the file is read by your browser and processed on your own device.</p>
     <h2>Why local processing</h2>
@@ -517,7 +515,7 @@ function buildLegal() {
     <p>Corrections and suggestions are welcome: <a href="/contact/">contact page</a>.</p>
   `, 'About This Site — Browser-Only Tools');
 
-  legalPage('privacy', 'Privacy', 'What this site collects (almost nothing), how files are handled, and what Cloudflare logs. No accounts, no analytics, no uploads.', `
+  legalPage('privacy', 'Privacy', 'What this site collects (almost nothing), how your files and inputs are handled on your device, and what Cloudflare logs. No accounts, no analytics, no uploads.', `
     <p><strong>Short version: no accounts, no analytics, no uploads. The site code sets no cookies.</strong></p>
     <h2>What we collect</h2>
     <p>Nothing. The site code does not set cookies, does not run third-party analytics, and does not include advertising or tracking scripts. There is no login and no newsletter.</p>
@@ -547,7 +545,7 @@ function buildLegal() {
     <p>Tools and these terms may change at any time. Continued use after a change means you accept the updated terms.</p>
   `, 'Terms of Use — No Warranty');
 
-  legalPage('contact', 'Contact', 'How to report a bug, suggest a new tool or ask about privacy. Include the tool name and the exact inputs you used.', `
+  legalPage('contact', 'Contact', 'How to report a bug, suggest a new tool or ask about privacy. Include the tool name and the exact inputs you used and what you expected to see.', `
     <p>Email: <a href="mailto:${esc(SITE.contact)}">${esc(SITE.contact)}</a></p>
     <p>Useful things to include:</p>
     <ul>
@@ -577,6 +575,25 @@ ${urls.map(u => `  <url><loc>${url(u)}</loc><lastmod>${SITE.updated}</lastmod></
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap, 'utf8');
 
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`, 'utf8');
+
+  // plain-text index for AI assistants and crawlers that prefer it over HTML
+  const llms = [
+    `# ${SITE.name}`,
+    '',
+    `${SITE.name} is a collection of ${data.tools.length} free online tools that run entirely in the user's browser — no sign-up, no uploads, no tracking.`,
+    '',
+    '## Tools',
+    ''
+  ];
+  data.categories.forEach(cat => {
+    llms.push(`### ${cat.name}`);
+    llms.push('');
+    data.tools.filter(t => t.cat === cat.slug).forEach(t => {
+      llms.push(`- [${t.name}](${url('/' + t.slug + '/')}) — ${t.short}`);
+    });
+    llms.push('');
+  });
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), llms.join('\n'), 'utf8');
 
   const redirects = ['/index.html / 301']
     .concat(urls.filter(u => u !== '/').map(u => `${u.slice(0, -1)} ${u} 301`))
@@ -610,9 +627,8 @@ ${urls.map(u => `  <url><loc>${url(u)}</loc><lastmod>${SITE.updated}</lastmod></
   </div>
 </main>`;
   write('404.html', page({
-    title: 'Page not found — ' + SITE.name,
+    title: 'Page not found | ' + SITE.name,
     desc: 'That page does not exist.',
-    canonical: url('/404.html'),
     body, scripts: ['/assets/core.js'], noindex: true
   }));
 }

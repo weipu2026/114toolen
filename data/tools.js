@@ -13,7 +13,7 @@ module.exports = {
     {
       slug: 'calculators', name: 'Calculators',
       blurb: 'Everyday math: percentages, body mass, tips, pay, interest, area, tax, loans and grades.',
-      desc: 'Eleven browser-based calculators for percentages, BMI, tips, hourly pay, compound interest, square footage, sales tax, mortgage payments, GPA, unit prices and number-to-words. No uploads and no sign-up.',
+      desc: 'Free calculators for percentages, BMI, tips, hourly pay, compound interest, square footage, sales tax, mortgage payments, GPA and unit prices. No sign-up.',
       intro: [
         'These calculators cover the sums that come up every week: a discount, a tip, a body mass index, a pay comparison, a savings projection, the area of a room, the sales tax on a purchase, a monthly mortgage payment, a GPA, a unit price comparison or the words on a cheque. Each one takes a small number of inputs and shows the formula it used, so the result can be checked by hand.',
         'Everything runs in JavaScript on your device. Nothing is sent to a server, there is no account and no usage limit, and each page can be bookmarked with its inputs in the URL.'
@@ -22,7 +22,7 @@ module.exports = {
     {
       slug: 'converters', name: 'Unit Converters',
       blurb: 'Length, weight, temperature, area, speed, cooking, fuel economy, file sizes, Roman numerals and Morse code.',
-      desc: 'Convert length, weight, temperature, area, speed, cooking volumes, fuel economy, file sizes, Roman numerals and Morse code using exact definitions, with a full comparison table for every input.',
+      desc: 'Convert length, weight, temperature, area, speed, cooking volumes, fuel economy, file sizes, Roman numerals and Morse code, with a full table for every input.',
       intro: [
         'Unit conversion is mostly multiplication, except when it is not: temperature needs an offset, US and UK cooking volumes differ, and a US short ton is not the same as a UK long ton. These converters use the exact legal definitions and show every supported unit at once, so you can compare instead of converting twice.',
         'The tables are generated in the browser from a single base unit per category, which keeps the ratios consistent across every pair of units.'
@@ -31,7 +31,7 @@ module.exports = {
     {
       slug: 'datetime', name: 'Date & Time',
       blurb: 'Age, date differences, timesheets, timestamps, countdowns, time zones, weekday and week-number lookups and zodiac signs.',
-      desc: 'Calculate ages, date gaps, timesheet hours, Unix timestamps, countdowns, world clock conversions, weekday/day-of-year/week-number lookups and zodiac signs, with daylight saving handled.',
+      desc: 'Calculate exact ages, date gaps, timesheet hours, Unix timestamps, countdowns, world-clock conversions, week numbers and zodiac signs, with DST handled.',
       intro: [
         'Dates are the category where naive arithmetic fails most often: months have different lengths, leap years appear every four years, and daylight saving moves an hour twice a year. These tools work with real calendar dates and time zone rules rather than assuming 30-day months or a fixed offset. Alongside the converters you also get weekday, day-of-year and week-number lookups, plus the zodiac sign for any date.',
         'All calculations happen locally. Time zone offsets come from the browser’s own IANA database, so they stay correct for past and future dates without a server lookup.'
@@ -49,7 +49,7 @@ module.exports = {
     {
       slug: 'developer', name: 'Developer Tools',
       blurb: 'Base64, URL encoding, colors, QR codes, UUIDs, passwords, hashing, JWT, contrast and base conversion.',
-      desc: 'Encode Base64 and URLs, convert colors, generate QR codes, UUIDs and strong passwords, hash text with SHA, decode JWTs, check WCAG contrast and convert number bases locally in the browser, with no data sent to a server.',
+      desc: 'Encode Base64 and URLs, convert colors and number bases, generate QR codes, UUIDs and passwords, hash text with SHA, and decode JWTs — all locally in your browser.',
       intro: [
         'Small developer utilities should not require an account, an API key or a round trip to someone else’s server. Encoding a token, hashing a string, decoding a JWT, checking a contrast ratio, generating a UUID or making a QR code are all operations a browser can do offline.',
         'Random values here come from crypto.getRandomValues rather than Math.random, and the QR and color tools use the same libraries and formulas you would run locally.'
@@ -76,7 +76,7 @@ module.exports = {
       icon: 'percent',
       title: 'Percentage Calculator — Percent Of & Change',
       desc: 'Free percentage calculator for five common questions: percent of a number, what percent, increase or decrease, and percentage difference.',
-      lede: 'Percentages turn up in discounts, tips, interest and grades, and the wording changes the math. This calculator covers the five questions people actually ask, so you pick the one that matches your problem.',
+      lede: 'Percentages turn up in discounts, tips, interest and grades — including the discount calculator question "what is 20% off?". This calculator covers the five questions people actually ask, so you pick the one that matches your problem.',
       howto: [
         'Choose the question that matches what you have.',
         'Enter the two numbers.',
@@ -99,7 +99,7 @@ module.exports = {
       short: 'Body mass index in metric or imperial, with category and range.',
       cat: 'calculators',
       icon: 'heart',
-      title: 'BMI Calculator — Metric & Imperial Body Mass Index',
+      title: 'BMI Calculator — Metric & Imperial',
       desc: 'Calculate BMI from height and weight in metric or imperial units, see your WHO category and the healthy weight range for your height.',
       lede: 'BMI is a quick screening number, not a diagnosis. Enter height and weight in metric or imperial and you get the index, the WHO category and the weight range usually described as healthy for your height.',
       howto: [
@@ -172,7 +172,7 @@ module.exports = {
       short: 'Growth with monthly contributions at any frequency.',
       cat: 'calculators',
       icon: 'trend',
-      title: 'Compound Interest Calculator — Monthly Contributions',
+      title: 'Compound Interest Calculator',
       desc: 'Calculate compound interest on a lump sum plus regular monthly contributions. See the final balance, total interest and a year-by-year breakdown.',
       lede: 'Compounding means interest earning interest. Add regular contributions and the curve steepens, which is why starting early usually beats saving more later. This calculator shows the balance and how much of it came from contributions.',
       howto: [
@@ -221,8 +221,8 @@ module.exports = {
       short: 'US state and Canadian provincial sales tax, before or after tax.',
       cat: 'calculators',
       icon: 'receipt',
-      title: 'Sales Tax Calculator — US States & Canadian Provinces',
-      desc: 'Add US state or Canadian provincial sales tax to a price, or work backwards from a tax-inclusive total, with combined state/county rates for the US and GST/HST/PST for Canada.',
+      title: 'Sales Tax Calculator — US States & Canada',
+      desc: 'Add US state or Canadian provincial sales tax to a price, or work back from a tax-inclusive total. Combined state/county rates for the US, GST/HST/PST for Canada.',
       lede: 'Sales tax in North America is a patchwork: US rates combine state and county, Canadian provinces use GST, HST or PST, and Quebec layers two taxes. Pick your state or province and the calculator applies the combined rate — or reverse it when you only have the final price.',
       howto: [
         'Pick a US state or a Canadian province.',
@@ -236,7 +236,7 @@ module.exports = {
       ],
       faq: [
         { q: 'Why is the US rate different from the listed state rate?', a: 'US totals usually combine state and local (county/city) rates. The combined rate is what you actually pay.' },
-        { q: 'What do GST, HST and PST mean in Canada?', a: 'GST is the federal 5% tax. HST combines GST with provincial tax (Ontario 13%, Maritimes 15%). PST is a separate provincial tax added on top of GST in Quebec, BC and Saskatchewan.' },
+        { q: 'What do GST, HST and PST mean in Canada?', a: 'GST is the federal 5% tax. HST combines GST with provincial tax (Ontario 13%, Nova Scotia 14%, other Maritimes 15%). PST is a separate provincial tax added on top of GST in Quebec, BC and Saskatchewan.' },
         { q: 'Can I reverse a tax-inclusive price?', a: 'Yes — switch to “total known” mode and the calculator divides by (1 + rate) to recover the pre-tax amount.' }
       ]
     },
@@ -246,8 +246,8 @@ module.exports = {
       short: 'Monthly payment, total interest and an amortization schedule.',
       cat: 'calculators',
       icon: 'coins',
-      title: 'Loan & Mortgage Calculator — Payment & Amortization',
-      desc: 'Work out the monthly payment for a fixed-rate loan or mortgage, see total interest over the life of the loan, and view a year-by-year amortization schedule showing principal versus interest.',
+      title: 'Loan & Mortgage Payment Calculator',
+      desc: 'Monthly payment, total interest and a year-by-year amortization schedule for a fixed-rate loan or mortgage, with principal versus interest shown.',
       lede: 'A monthly payment is easy to quote and hard to compare, because interest, term and down payment all move it. Enter the amount, rate and term and you get the payment, the total you repay, and a schedule that shows how much of each payment is principal versus interest.',
       howto: [
         'Enter the loan amount, annual rate and term in years.',
@@ -393,9 +393,9 @@ module.exports = {
       short: 'Celsius, Fahrenheit, Kelvin and Rankine.',
       cat: 'converters',
       icon: 'thermometer',
-      title: 'Temperature Converter — Celsius, Fahrenheit & Kelvin',
-      desc: 'Convert temperatures between Celsius, Fahrenheit, Kelvin and Rankine, with the formulas and common reference points.',
-      lede: 'Temperature is the one everyday unit that is not a simple multiplication. Enter a value in any scale and the other three update, with the formula shown so you can check the result.',
+      title: 'Temperature Converter — °C, °F, K & °R',
+      desc: 'Convert temperatures between Celsius, Fahrenheit, Kelvin and Rankine instantly. Each result shows the formula used, so the math can be checked by hand.',
+      lede: 'Convert Celsius to Fahrenheit (°C to °F), Fahrenheit to Celsius, or any of Celsius, Fahrenheit, Kelvin and Rankine to the rest. Enter a value in any scale and the other three update, with the formula shown so you can check the result.',
       howto: [
         'Enter the temperature.',
         'Choose the scale you are converting from.',
@@ -417,8 +417,8 @@ module.exports = {
       short: 'm², ft², acres, hectares and square miles.',
       cat: 'converters',
       icon: 'map',
-      title: 'Area Converter — Square Meters, Square Feet & Acres',
-      desc: 'Convert between square meters, square feet, square yards, acres, hectares, square miles and square kilometers.',
+      title: 'Area Converter — Sq Meters, Feet & Acres',
+      desc: 'Convert between square meters, square feet, square yards, acres, hectares, square miles and square kilometers instantly, with every formula shown.',
       lede: 'Area conversions appear in real estate, land and renovation. One acre is not a round number of square meters, which is why a converter beats mental arithmetic.',
       howto: [
         'Enter the area.',
@@ -442,7 +442,7 @@ module.exports = {
       cat: 'converters',
       icon: 'gauge',
       title: 'Speed Converter — km/h, mph, m/s & Knots',
-      desc: 'Convert between kilometers per hour, miles per hour, meters per second, feet per second and knots.',
+      desc: 'Convert between kilometers per hour, miles per hour, meters per second, feet per second and knots. Every result shows the formula it used.',
       lede: 'Speed limits, running paces and wind forecasts use different units. Convert once and see every common unit, including knots for aviation and sailing.',
       howto: [
         'Enter the speed.',
@@ -467,7 +467,7 @@ module.exports = {
       icon: 'cup',
       title: 'Cooking Converter — Cups, Tablespoons, ml & fl oz',
       desc: 'Convert cooking volumes between cups, tablespoons, teaspoons, milliliters, fluid ounces, pints and gallons, with US and UK differences.',
-      lede: 'Recipe volumes are the most inconsistent units in the kitchen: a US cup is not a UK cup, and a fluid ounce differs on each side of the Atlantic. Pick the system the recipe uses and convert once.',
+      lede: 'Convert cups to tablespoons, ml to cups, fluid ounces to milliliters and more. Recipe volumes are the most inconsistent units in the kitchen: a US cup is not a UK cup, so pick the system the recipe uses and convert once.',
       howto: [
         'Enter the amount.',
         'Choose the unit and the US or UK system.',
@@ -516,7 +516,7 @@ module.exports = {
       icon: 'file',
       title: 'File Size Converter — KB, MB & GB',
       desc: 'Convert between bytes, KB, MB, GB and TB using either the binary (1024) or decimal (1000) convention, so a “500 MB” download is never mistaken for a 500 MiB one.',
-      lede: 'File sizes come in two spellings: drive makers use 1000-based GB, operating systems often report 1024-based GiB. This converter shows both for every entry, so a mismatch between the label and what you see is easy to explain.',
+      lede: 'Convert MB to GB, bytes to MB, or any unit in both 1000-based decimal and 1024-based binary spelling. Drive makers use GB, operating systems often report GiB — this converter shows both so the mismatch is easy to explain.',
       howto: [
         'Enter the size.',
         'Pick the convention you are reading (1000 or 1024).',
@@ -590,7 +590,7 @@ module.exports = {
       short: 'Exact age in years, months and days, plus next birthday.',
       cat: 'datetime',
       icon: 'cake',
-      title: 'Age Calculator — Exact Age in Years, Months & Days',
+      title: 'Age Calculator — Years, Months & Days',
       desc: 'Calculate your exact age from a date of birth in years, months and days, plus total days lived and a countdown to your next birthday.',
       lede: 'Age is not just years: months and days matter for forms, visas and medical records. This calculator gives the exact difference between two dates in calendar terms, not just a day count.',
       howto: [
@@ -663,9 +663,9 @@ module.exports = {
       short: 'Unix time to date, and date to Unix time.',
       cat: 'datetime',
       icon: 'timer',
-      title: 'Timestamp Converter — Unix Time to Date',
-      desc: 'Convert Unix timestamps to readable dates and back, in local time and UTC, with seconds and milliseconds supported.',
-      lede: 'Unix time is the number of seconds since 1 January 1970 UTC. Logs, APIs and databases use it; humans do not. Paste either form and get the other, plus ISO 8601.',
+      title: 'Unix Timestamp Converter — Epoch to Date',
+      desc: 'Convert Unix timestamps to readable dates and back, in local time and UTC, with seconds and milliseconds supported. See the formula behind each result.',
+      lede: 'Convert a Unix timestamp (epoch time) to a readable date, or a date back to epoch seconds, in local time and UTC. Logs, APIs and databases use Unix time; humans do not — paste either form and get the other, plus ISO 8601.',
       howto: [
         'Paste a Unix timestamp or pick a date.',
         'Choose seconds or milliseconds.',
@@ -810,8 +810,8 @@ module.exports = {
       short: 'UPPER, lower, Title, Sentence, camelCase and more.',
       cat: 'text',
       icon: 'case',
-      title: 'Case Converter — Uppercase, Title Case & camelCase',
-      desc: 'Convert text between uppercase, lowercase, title case, sentence case, camelCase, snake_case and kebab-case instantly.',
+      title: 'Case Converter — Title, camelCase & More',
+      desc: 'Convert text between uppercase, lowercase, title case, sentence case, camelCase, snake_case and kebab-case instantly, with a live preview as you type.',
       lede: 'Retitling a heading or turning a phrase into a variable name is mechanical work. Paste the text, pick the case and copy the result; nothing is uploaded.',
       howto: [
         'Paste your text.',
@@ -858,7 +858,7 @@ module.exports = {
       short: 'Deduplicate a list while keeping its order.',
       cat: 'text',
       icon: 'list',
-      title: 'Remove Duplicate Lines — Deduplicate Text Online',
+      title: 'Remove Duplicate Lines — Text Deduplicator',
       desc: 'Remove duplicate lines from any list while keeping the original order, with options to ignore case, trim whitespace and keep the last occurrence.',
       lede: 'Duplicated rows in an email list, keyword export or log file cause double counting. Paste the list, choose whether case and whitespace matter, and get a clean version with a count of what was removed.',
       howto: [
@@ -907,7 +907,7 @@ module.exports = {
       cat: 'text',
       icon: 'edit',
       title: 'Lorem Ipsum Generator — Placeholder Text',
-      desc: 'Generate lorem ipsum placeholder text by paragraph, sentence or word count, with optional HTML paragraph tags.',
+      desc: 'Generate lorem ipsum placeholder text by paragraph, sentence or word count, with optional HTML paragraph tags. Handy for mockups and design drafts.',
       lede: 'Design mockups need text with realistic length but no meaning. Generate as many paragraphs, sentences or words as the layout needs, with optional HTML tags for pasting into templates.',
       howto: [
         'Choose paragraphs, sentences or words.',
@@ -933,7 +933,7 @@ module.exports = {
       icon: 'edit',
       title: 'Text Diff — Compare Two Texts',
       desc: 'Compare two texts line by line, see added, removed and changed lines in a colour-coded table, and copy the changed lines only.',
-      lede: 'Comparing two versions of a document by eye fails past a few lines. This diff runs entirely in the page: paste the old and new text and you get a line-by-line table marking what was added, removed or kept.',
+      lede: 'Compare two texts line by line — a diff checker that runs entirely in the page. Paste the old and new text and you get a table marking what was added, removed or kept.',
       howto: [
         'Paste the original text and the revised text.',
         'Read the diff table: added, removed and unchanged lines.',
@@ -958,7 +958,7 @@ module.exports = {
       cat: 'developer',
       icon: 'code',
       title: 'Base64 Encoder & Decoder — Text and URLs',
-      desc: 'Encode text to Base64 or decode Base64 back to text, with a URL-safe variant for tokens and query strings.',
+      desc: 'Encode text to Base64 or decode Base64 back to text, with a URL-safe variant for tokens and query strings. Runs entirely in your browser.',
       lede: 'Base64 turns binary or UTF-8 text into ASCII, which is why it appears in data URLs, email attachments and API tokens. Encode or decode locally; nothing leaves the browser.',
       howto: [
         'Choose encode or decode.',
@@ -982,7 +982,7 @@ module.exports = {
       cat: 'developer',
       icon: 'link',
       title: 'URL Encoder & Decoder — Percent Encoding',
-      desc: 'Encode or decode URLs and query strings with percent-encoding, choosing between full-URL and component modes.',
+      desc: 'Encode or decode URLs and query strings with percent-encoding, choosing between full-URL and component modes. No upload, no signup.',
       lede: 'Spaces, ampersands and non-ASCII characters break URLs. Percent-encoding fixes that, but the rules differ for a whole URL and a single parameter value. Pick the mode that matches where the text will be used.',
       howto: [
         'Choose encode or decode.',
@@ -1007,7 +1007,7 @@ module.exports = {
       icon: 'palette',
       title: 'Color Converter — HEX, RGB, HSL & Contrast',
       desc: 'Enter a HEX color and read its RGB, HSL and HSV values, or pick from the color picker. Check contrast against black and white.',
-      lede: 'Design tools, CSS and brand guidelines each speak a different color format. Enter a hex value, pick a color, and get RGB, HSL, HSV and the contrast ratios you need for accessible text.',
+      lede: 'Design tools, CSS and brand guidelines each speak a different color format. Convert hex to RGB, RGB to hex, or pick a color and get HSL, HSV and the contrast ratios you need for accessible text.',
       howto: [
         'Type a hex code or use the color picker.',
         'Read the RGB, HSL and HSV values.',
@@ -1176,7 +1176,7 @@ module.exports = {
       icon: 'code',
       title: 'Number Base Converter — Any Base 2–36',
       desc: 'Convert integers between binary, octal, decimal, hexadecimal and any custom base from 2 to 36, with signed and unsigned interpretation for hex.',
-      lede: 'Base conversion is parseInt and toString in one step, but the edge cases — leading zeros, sign extension and bases above 16 — are where mistakes hide. This converter shows every common base at once and flags malformed input.',
+      lede: 'Convert binary to decimal, hex to decimal, decimal to binary — or between any base from 2 to 36 at once. The converter shows every common base side by side and flags malformed input.',
       howto: [
         'Enter the number in its own base.',
         'Read every other base, plus signed hex if wanted.',
@@ -1199,7 +1199,7 @@ module.exports = {
       cat: 'developer',
       icon: 'lock',
       title: 'Password Strength Checker — Entropy & Crack Time',
-      desc: 'Estimate password strength from length and character classes with an entropy model, guessing online and offline attack speeds, without ever storing or transmitting the password.',
+      desc: 'Estimate password strength from length and character classes with an entropy model, guessing online and offline attack speeds. The password never leaves your device.',
       lede: 'Strength is entropy, not a coloured bar: length multiplies the keyspace, each character class widens it. This checker estimates bits of entropy from the classes present and translates them into realistic crack-time guesses.',
       howto: [
         'Type the password — it stays in the page.',
@@ -1248,7 +1248,7 @@ module.exports = {
       short: 'Resize to exact width and height, keeping the ratio.',
       cat: 'image',
       icon: 'resize',
-      title: 'Image Resizer — Change Dimensions in the Browser',
+      title: 'Image Resizer — Resize Photos & Images',
       desc: 'Resize images to an exact width and height, with optional aspect-ratio locking, and download the result in its original format.',
       lede: 'Some forms want 600 px wide, others 1200 px. Resizing locally avoids re-uploading private images to a random site, and the aspect-ratio lock stops faces from stretching.',
       howto: [
@@ -1274,8 +1274,8 @@ module.exports = {
       cat: 'image',
       icon: 'swap',
       title: 'Image Converter — JPG, PNG & WebP',
-      desc: 'Convert images between JPEG, PNG and WebP in the browser, with quality control for lossy formats. No upload required.',
-      lede: 'WebP is often 25–35% smaller than JPEG at the same quality, and PNG keeps transparency. Convert between formats locally and compare the file sizes before you commit.',
+      desc: 'Convert images between JPEG, PNG and WebP in the browser, with quality control for lossy formats. Files are never uploaded — everything runs locally.',
+      lede: 'Convert JPG to PNG, PNG to JPG or either to WebP, all locally in your browser. WebP is often 25–35% smaller than JPEG at the same quality, and PNG keeps transparency — compare the file sizes before you commit.',
       howto: [
         'Upload an image.',
         'Choose the output format.',
@@ -1346,7 +1346,7 @@ module.exports = {
       cat: 'image',
       icon: 'resize',
       title: 'Aspect Ratio Calculator — Resize to Any Ratio',
-      desc: 'Calculate the aspect ratio of any dimensions, then scale to a target ratio or a target width/height while keeping proportions, with common preset ratios for video and print.',
+      desc: 'Calculate the aspect ratio of any dimensions, then scale to a target ratio or a target width/height while keeping proportions, with presets for video and print.',
       lede: 'Aspect ratio is width ÷ height reduced to its simplest form: 1920×1080 is 16:9, not 2:1. This calculator reduces any dimensions to their ratio, scales to a target ratio, and lists the common presets — video, print and social — so resizing never distorts.',
       howto: [
         'Enter the original width and height.',

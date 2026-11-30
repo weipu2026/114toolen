@@ -137,6 +137,20 @@
     });
   }
 
+  /* load a vendor script on first use instead of on page load */
+  var loadedScripts = {};
+  function loadScript(src) {
+    if (loadedScripts[src]) return loadedScripts[src];
+    loadedScripts[src] = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('Failed to load ' + src)); };
+      document.head.appendChild(s);
+    });
+    return loadedScripts[src];
+  }
+
   function canvasToBlob(canvas, type, quality) {
     return new Promise(function (resolve, reject) {
       if (canvas.toBlob) {
@@ -556,7 +570,7 @@
     fmt: fmt, int: int, money: money, pct: pct, num: num, clamp: clamp, bytes: bytes,
     esc: esc, el: el, toast: toast, copy: copy,
     downloadBlob: downloadBlob, downloadText: downloadText,
-    readFile: readFile, loadImage: loadImage, canvasToBlob: canvasToBlob,
+    readFile: readFile, loadImage: loadImage, canvasToBlob: canvasToBlob, loadScript: loadScript,
     today: today, dateStr: dateStr, parseDate: parseDate, dayDiff: dayDiff,
     renderResults: renderResults,
     tools: TOOLS

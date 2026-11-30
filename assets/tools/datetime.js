@@ -12,30 +12,35 @@
     return out;
   }
 
-  /* Calendar difference that never returns a negative day count, even when the
-     start date sits at the end of a short month (31 Jan to 1 Mar). */
+  /* Calendar difference. Month arithmetic always runs from the ORIGINAL date so a
+     29-Feb start never drifts to the 28th permanently: 29 Feb 2000 → 28 Feb 2024
+     counts as 23y 11m 30d (the 24th anniversary is 29 Feb 2024), and on 29 Feb
+     itself the age is exactly 24 years. */
   function ymd(a, b) {
     if (b < a) { var t = a; a = b; b = t; }
-    var cur = new Date(a.getFullYear(), a.getMonth(), a.getDate());
-    cur.setHours(0, 0, 0, 0);
-    var y = 0, m = 0;
-    while (addMonths(cur, 12) <= b) { cur = addMonths(cur, 12); y++; }
-    while (addMonths(cur, 1) <= b) { cur = addMonths(cur, 1); m++; }
+    var total = (b.getFullYear() - a.getFullYear()) * 12;
+    while (addMonths(a, total) > b) total--;
+    while (addMonths(a, total + 1) <= b) total++;
+    var cur = addMonths(a, total);
     var d = Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) -
       Date.UTC(cur.getFullYear(), cur.getMonth(), cur.getDate())) / 86400000);
-    return { y: y, m: m, d: d };
+    return { y: Math.floor(total / 12), m: total % 12, d: d };
   }
 
+  /* Next birthday, with 29 Feb observed on 28 Feb in non-leap years. The clamp
+     is applied when the candidate is built, so a Feb-29 birthday on 1 March of a
+     non-leap year correctly rolls to next year's 28 Feb instead of landing in
+     the past. */
   function nextBirthday(dob, from) {
+    var day = dob.getDate();
+    function inYear(y) {
+      var last = new Date(y, dob.getMonth() + 1, 0).getDate();
+      return new Date(y, dob.getMonth(), Math.min(day, last));
+    }
     var y = from.getFullYear();
-    var cand = new Date(y, dob.getMonth(), dob.getDate());
-    if (cand < new Date(from.getFullYear(), from.getMonth(), from.getDate())) {
-      cand = new Date(y + 1, dob.getMonth(), dob.getDate());
-    }
-    // 29 February in a non-leap year falls on 28 February
-    if (dob.getMonth() === 1 && dob.getDate() === 29 && cand.getMonth() === 2) {
-      cand = new Date(cand.getFullYear(), 1, 28);
-    }
+    var cand = inYear(y);
+    var f = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    if (cand < f) cand = inYear(y + 1);
     return cand;
   }
 
@@ -410,7 +415,7 @@
     }
     // Check if the chosen UTC round-trips to the same local time.
     if (!matches(utc)) {
-      return 'This local time does not exist during the daylight saving transition. The tool used the nearest valid time.';
+      return 'This local time does not exist — clocks jumped forward during the daylight saving transition. The tool used the standard interpretation (the time as if the offset had not changed).';
     }
     // Check if a different offset also produces the same local time (fall back ambiguity).
     var off = offset(utc);

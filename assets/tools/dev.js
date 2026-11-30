@@ -215,6 +215,12 @@
       function draw() {
         var text = textEl.value.trim();
         if (!text) { canvas.width = canvas.height = 0; return; }
+        if (!root.qrcode) {
+          api.loadScript('/assets/vendor/qrcode.js').then(draw, function () {
+            api.toast('Could not load the QR engine');
+          });
+          return;
+        }
         try {
           if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs['UTF-8']) {
             window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs['UTF-8'];
@@ -609,8 +615,21 @@
       }
     ],
     compute: function (v) {
-      var n = parseInt(String(v.value).trim(), +v.from);
-      if (!isFinite(n)) return { note: { text: 'That is not a valid ' + v.from + '-based number.', warn: true } };
+      var s = String(v.value).trim();
+      var base = +v.from;
+      var neg = false;
+      if (s[0] === '-' || s[0] === '+') { neg = s[0] === '-'; s = s.slice(1); }
+      var n = 0;
+      if (!s || !/^[0-9A-Za-z]+$/.test(s)) n = null;
+      else {
+        for (var i = 0; i < s.length; i++) {
+          var d = parseInt(s[i], 36);
+          if (d >= base) { n = null; break; }
+          n = n * base + d;
+        }
+      }
+      if (n === null) return { note: { text: '“' + String(v.value).trim() + '” is not a valid base-' + base + ' integer (whole numbers only).', warn: true } };
+      if (neg) n = -n;
       var table = [
         ['Binary', n.toString(2)],
         ['Octal', n.toString(8)],
@@ -628,7 +647,7 @@
   /* ---- password strength ---- */
   T['password-strength-checker'] = {
     fields: [
-      { name: 'password', type: 'text', label: 'Password (stays in your browser)', value: 'Tr0ub4dor&3' }
+      { name: 'password', type: 'text', label: 'Password (stays in your browser)', value: 'Tr0ub4dor&3', share: false }
     ],
     compute: function (v) {
       var a = A();
