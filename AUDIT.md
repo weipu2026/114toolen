@@ -1,14 +1,14 @@
-# Audit — 114tools (36 tools)
+# Audit — 114tools (54 tools)
 
-Date: 2026-11-29 · Scope: all 36 tools, 6 category pages, 5 site pages, `dist/` build output, SEO tags, structured data, Cloudflare headers, redirects.
+Date: 2026-11-29, re-audited 2026-11-30 after the 54-tool expansion · Scope: all 54 tools, 6 category pages, 5 site pages, `dist/` build output, SEO tags, structured data, Cloudflare headers, redirects.
 
 ## Method
 
 | Check | What it covers | Result |
 | --- | --- | --- |
-| `node test/smoke.js` | 59 numeric/copy assertions across every calculator and converter | 0 failures |
-| `node test/seo.js` | 47 pages: title/description length and uniqueness, canonical, one h1, OG/Twitter, JSON-LD parse, FAQ text visible, internal links, sitemap set equality, robots, headers, redirects, word count | 0 failures |
-| `node test/fuzz.js` | 417 field mutations (0, negative, 1e6, empty, unicode) hunting NaN / undefined / throws | 0 problems |
+| `node test/smoke.js` | 112 pure-function assertions across every calculator, converter and declarative tool | 0 failures |
+| `node test/seo.js` | 65 pages: title/description length and uniqueness, canonical, one h1, OG/Twitter, JSON-LD parse, FAQ text visible, internal links, sitemap set equality, robots, headers, redirects, word count | 0 failures |
+| `node test/fuzz.js` | 706 field mutations (0, negative, 1e6, empty, unicode) hunting NaN / undefined / throws | 0 problems |
 | Headless Edge | Six representative pages rendered and scanned for runtime errors | clean |
 | End-to-end | PNG resize, transparent PNG → JPEG (pixel-checked white matte), two-PDF merge | all correct |
 
@@ -41,7 +41,7 @@ Date: 2026-11-29 · Scope: all 36 tools, 6 category pages, 5 site pages, `dist/`
 - Category descriptions had grammar errors (`6 free date & time…`); replaced with written copy.
 - “How to use the bmi calculator” lowercased acronyms; now uses the tool name.
 - Every asset URL is content-hashed (`?v=…`), so assets can be cached for a year; HTML revalidates.
-- `_redirects` (47 rules) sends `/index.html` and every trailing-slash variant to its canonical URL on Cloudflare Pages; the local server does the same.
+- `_redirects` (65 rules) sends `/index.html` and every trailing-slash variant to its canonical URL on Cloudflare Pages; the local server does the same.
 - Moved debug screenshots out of the deploy root to `D:\Doubaospace\tools-preview`.
 - Added `<noscript>` explanations, `aria-live` toast, descriptive file-input labels, and aria-labels on icon-only PDF buttons.
 - Normalized copy to US English (`meter`, `liter`, `color`, `math`, `license`) to match the US-spelling titles and search volume.
@@ -61,6 +61,20 @@ Date: 2026-11-29 · Scope: all 36 tools, 6 category pages, 5 site pages, `dist/`
 - `_redirects`: 47 rules — `/index.html` → `/` plus 46 trailing-slash 301s.
 - `serve.js` now replays `_headers`; percentage, QR and PDF pages were rendered in headless Edge under the production CSP with forms, canvas and file inputs working.
 - `og:image:type` and `twitter:image:alt` added.
+
+## Expansion to 54 tools (2026-11-30)
+
+- 18 new tools across all six categories: sales tax, loan & mortgage, GPA, number to words, unit price, fuel economy, file size, Roman numerals, Morse code, date details, zodiac signs, text diff, hash generator, JWT decoder, color contrast, number base, password strength, aspect ratio.
+- Regression tests added for earlier fixes (hourly hours=0, negative BMI, Feb 29 birthdays, dedup trim, numeric sort) plus exact-output tests for the weight/area/speed converters, the password strength classes and the Text Diff summary line.
+- Title separator changed from `— 114tools` to `| 114tools` on tool and legal pages; category titles now read `Calculators — 54 Free Online Tools | 114tools`.
+- QR and PDF vendor libraries are no longer preloaded; `api.loadScript` fetches them on first use, so most pages never download them.
+- `build.js` now emits `llms.txt` (plain-text tool index for AI crawlers) and no longer writes a canonical tag on the noindex 404 page.
+- `fuzz.js` walks the whole output object and flags any non-finite number instead of string-matching the JSON dump.
+- `serve.js` returns 400 on malformed percent-encoding instead of crashing.
+- Text Diff guards against oversized input: more than 2,000 lines per side returns a warning instead of an O(n·m) hang.
+- Fixed a mojibake middle dot (U+FFB7) in the Text Diff summary; the smoke test now asserts the exact separator.
+- `site.updated` bumped to 2026-11-30 for the new sitemap `lastmod` / JSON-LD `dateModified`.
+- Live check on the edge: apex bound to Pages and serving the 54-tool build; `www` 301s to the apex with correct paths; Always Use HTTPS, HSTS (6 months, includeSubDomains) and CSP verified in response headers.
 
 ## Before launch (not code bugs)
 

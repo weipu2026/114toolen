@@ -6,7 +6,7 @@ module.exports = {
     contact: 'voncing@gmail.com',
     tagline: 'Free online tools that run in your browser',
     description: 'Fifty-four free online tools for math, unit conversion, dates, text, code, security and images. Everything runs locally in your browser — no uploads, no sign-up.',
-    updated: '2026-11-29' // update when visible copy changes; used by sitemap and JSON-LD
+    updated: '2026-11-30' // update when visible copy changes; used by sitemap and JSON-LD
   },
 
   categories: [

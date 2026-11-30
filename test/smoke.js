@@ -136,8 +136,10 @@ expect('date-details', { date: '2026-11-29' }, 'weekday', o => o.primary[0].valu
 expect('date-details', { date: '2028-02-29' }, 'leap', o => o.rows[5].value === 'Yes — 2028 has 366 days');
 expect('zodiac-sign-calculator', { date: '1990-02-14' }, 'Aquarius', o => o.primary[0].value === 'Aquarius');
 expect('zodiac-sign-calculator', { date: '2000-03-21' }, 'Aries cusp', o => o.primary[0].value === 'Aries');
-/* new tools: text diff */
-expect('text-diff', { old: 'a\nb\nc', new: 'a\nc\nd' }, 'diff', o => String(o.primary[0].value).indexOf('1 added') === 0 && String(o.primary[0].value).indexOf('1 removed') > 0 && o.table.rows.length === 4);
+/* new tools: text diff — exact separator so mojibake cannot sneak back in */
+expect('text-diff', { old: 'a\nb\nc', new: 'a\nc\nd' }, 'diff', o => o.primary[0].value === '1 added · 1 removed' && o.table.rows.length === 4);
+/* text diff: oversized input is refused, not hung on */
+expect('text-diff', { old: 'x\n'.repeat(2001), new: 'y' }, 'too many lines', o => o.note && o.note.warn === true);
 /* new tools: developer */
 expect('jwt-decoder', { token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c' }, 'JWT', o => o.primary[0].value === '1234567890' && o.rows[0].value === 'HS256');
 expect('color-contrast-checker', { fg: '777777', bg: 'ffffff', size: 'body' }, 'contrast', o => o.primary[0].value === '4.48:1' && o.rows[0].value === 'Fail');
@@ -146,6 +148,14 @@ expect('number-base-converter', { value: '255', from: '10', to: '16' }, 'FF', o 
 /* new tools: image */
 expect('aspect-ratio-calculator', { width: 1920, height: 1080, target: '4:3', fit: 'fit' }, '16:9 ratio', o => o.primary[0].value === '16:9' && o.rows[0].value === '1920 × 1440 px' && o.rows[1].value === '1440 × 1080 px');
 expect('aspect-ratio-calculator', { width: 1920, height: 1080, target: '9:16', fit: 'crop' }, 'crop 9:16', o => o.rows[0].value === '608 × 1080 px' && o.rows[1].value === '608 × 1080 px');
+
+/* coverage: shared smart() formatter output for weight/area/speed converters */
+expect('weight-converter', { value: 1, from: 'kg' }, 'kg → lb', o => o.primary[0].label === '1 kg equals' && o.primary[0].value === '2.2046 lb' && o.table.rows[3][1] === '0.001' && o.table.rows[5][1] === '2.2046');
+expect('area-converter', { value: 1, from: 'm2' }, 'm² → ft²', o => o.primary[0].value === '10.764 ft²' && o.table.rows[3][1] === '0.0001' && o.table.rows[6][1] === '10.764');
+expect('speed-converter', { value: 100, from: 'kmh' }, 'km/h → mph', o => o.primary[0].value === '62.137 mph' && o.table.rows[2][1] === '62.137');
+/* coverage: password strength classification and class list */
+expect('password-strength-checker', { password: 'abc' }, 'weak', o => o.primary[0].value === 'Weak' && o.note.warn === true);
+expect('password-strength-checker', { password: 'Tr0ub4dor&3' }, 'excellent, all classes', o => o.primary[0].value === 'Excellent' && o.rows[4].value === 'lowercase, UPPERCASE, digits, symbols');
 
 console.log(`\n${checked} computations, ${failures} failures`);
 process.exit(failures ? 1 : 0);

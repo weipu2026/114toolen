@@ -1,4 +1,4 @@
-# 114tools — 36 browser-only tools
+# 114tools — 54 browser-only tools
 
 A static, English-language utility site. Every tool runs in the browser: no server,
 no uploads, no accounts, no tracking. Built from a single content file with one
@@ -13,10 +13,10 @@ Live configuration:
 ## Quick start
 
 ```bash
-node build.js        # build dist/ from data/tools.js (47 pages + 404)
+node build.js        # build dist/ from data/tools.js (65 pages + 404)
 node serve.js 8080   # preview dist/ at http://localhost:8080
-node test/smoke.js   # 59 pure-function checks
-node test/seo.js     # 47 pages: titles, canonicals, JSON-LD, links, sitemap
+node test/smoke.js   # 112 pure-function checks
+node test/seo.js     # 65 pages: titles, canonicals, JSON-LD, links, sitemap
 node test/fuzz.js    # every field mutated, looking for NaN / throws
 ```
 
@@ -37,7 +37,7 @@ tools/
 │   ├── core.css          # design system
 │   ├── core.js           # runtime, form renderer, result renderer
 │   ├── tools/*.js        # one module per category
-│   ├── vendor/           # qrcode.js, pdf-lib.min.js (local, no CDN)
+│   ├── vendor/           # qrcode.js, pdf-lib.min.js — local, no CDN, lazy-loaded on first use
 │   ├── og.png            # 1200×630 social card
 │   └── apple-touch-icon.png
 ├── test/                 # smoke, SEO and fuzz audits
@@ -54,8 +54,8 @@ tools/
 3. `node build.js`, then `npm test`. Bump `site.updated` when visible copy changes;
    it feeds the sitemap `lastmod` and JSON-LD `dateModified`.
 
-The taxonomy is fixed at six categories × six tools so every category page fills
-a clean 3×2 grid.
+Six categories hold the 54 tools (7–11 per category); the homepage and each
+category page list every tool in the category.
 
 ## Deploying to Cloudflare Pages
 
@@ -105,10 +105,10 @@ Generated on every page:
   FAQPage + BreadcrumbList on tools; CollectionPage + BreadcrumbList on
   categories; WebPage + BreadcrumbList on legal pages
 - `dateModified`, `inLanguage`, publisher/website relationships
-- `sitemap.xml` (47 URLs), `robots.txt`, custom `404.html` with `noindex`
+- `sitemap.xml` (65 URLs), `robots.txt`, `llms.txt`, custom `404.html` with `noindex`
 - `_headers`: CSP, HSTS, `X-Frame-Options: DENY`, nosniff, referrer policy,
   1-year immutable asset caching, revalidate HTML
-- `_redirects`: `/index.html` and 46 trailing-slash 301s
+- `_redirects`: `/index.html` and 64 trailing-slash 301s
 
 After launch: verify the domain in Google Search Console with a Cloudflare DNS
 TXT record, submit `https://114446.xyz/sitemap.xml`, then do the same in Bing
@@ -116,7 +116,8 @@ Webmaster Tools. Keep the `www` → apex redirect so only one host is indexed.
 
 ## Notes
 
-- Six categories × six tools, written for an English/Western audience; no
+- 54 tools across six categories, written for an English/Western audience; no
   Chinese-market tools (RMB capitalisation, 简繁转换, 全半角, 涨跌停) are included.
-- Vendor libraries are pinned: qrcode-generator 1.4.4, pdf-lib 1.17.1.
+- Vendor libraries are pinned: qrcode-generator 1.4.4, pdf-lib 1.17.1. Both are
+  lazy-loaded on first use, so most pages never download them.
 - Dark mode follows `prefers-color-scheme`; no theme toggle by design.

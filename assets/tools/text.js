@@ -424,6 +424,9 @@
       if (!String(v.old || '').trim() && !String(v.new || '').trim()) {
         return { note: { text: 'Paste text on both sides to compare them.' } };
       }
+      if (oldLines.length > 2000 || newLines.length > 2000) {
+        return { note: { text: 'Diff works on up to 2,000 lines per side — trim the input or compare a smaller section.', warn: true } };
+      }
       var diff = lcsLines(oldLines, newLines);
       var rows = diff.map(function (d) {
         return [d[0] === '=' ? 'unchanged' : d[0] === '-' ? 'removed' : 'added', d[1], d[2]];
@@ -434,7 +437,7 @@
       return {
         primary: [{
           label: 'Diff summary',
-          value: added + ' added ﾷ ' + removed + ' removed',
+          value: added + ' added · ' + removed + ' removed',
           sub: changed.length + ' changed lines total'
         }],
         table: { head: ['Status', 'Original', 'Revised'], rows: rows },
