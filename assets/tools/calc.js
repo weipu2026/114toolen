@@ -278,7 +278,7 @@
           return { value: 'CA-' + s[0], label: s[1] };
         }))
       },
-      { name: 'local', type: 'number', label: 'Extra local/county rate (%)', value: 0, step: '0.125', min: 0, half: true },
+      { name: 'local', type: 'number', label: 'Extra local/county rate (%)', value: 0, step: '0.125', min: 0, half: true, showIf: function (v) { return v.place.indexOf('US-') === 0; } },
       {
         name: 'mode', type: 'select', label: 'Known amount', value: 'price',
         options: [{ value: 'price', label: 'Price before tax' }, { value: 'total', label: 'Total after tax' }]
@@ -353,7 +353,7 @@
           { label: 'Borrowed', value: a.money(principal) },
           { label: 'Total repaid over the term', value: a.money(paid) },
           { label: 'Total interest', value: a.money(paid - principal) },
-          { label: 'Total cost of the loan', value: a.money(paid) }
+          { label: 'Interest as share of everything repaid', value: v.years > 0 ? a.fmt((paid - principal) / paid * 100, 1) + '%' : '—' }
         ],
         table: v.years >= 2 ? { head: ['Year', 'Paid', 'Interest', 'Balance'], rows: rows, numeric: [1, 2, 3] } : undefined,
         note: { text: 'Principal and interest only — lenders quote taxes, insurance and PMI separately.' }
@@ -395,13 +395,13 @@
       return {
         primary: [{
           label: v.scale === 'weighted' ? 'Weighted GPA' : 'GPA',
-          value: a.fmt(wt, 2),
-          sub: 'Unweighted equivalent: ' + a.fmt(un, 2)
+          value: wt.toFixed(2),
+          sub: 'Unweighted equivalent: ' + un.toFixed(2)
         }],
         rows: [
-          { label: 'Unweighted GPA', value: a.fmt(un, 2) },
+          { label: 'Unweighted GPA', value: un.toFixed(2) },
           { label: 'Credits enrolled', value: a.int(unC) },
-          { label: 'Weighted GPA', value: a.fmt(wt, 2) },
+          { label: 'Weighted GPA', value: wt.toFixed(2) },
           { label: 'Weighted credits', value: a.int(wC) }
         ],
         note: bad.length ? { text: 'Skipped unreadable lines: ' + bad.slice(0, 3).join(', ') + (bad.length > 3 ? '…' : '') + '. Format each line as “Grade credits”, optionally “w” for weighted.', warn: true }
@@ -452,7 +452,7 @@
       var cents = Math.round((abs - dollars) * 100);
       if (cents === 100) { dollars += 1; cents = 0; }
       var words = intWords(dollars);
-      if (dollars === 1) words += ' dollar'; else if (dollars > 1) words += ' dollars';
+      if (dollars === 1) words += ' dollar'; else words += ' dollars';
       if (cents > 0) words += ' and ' + a.int(cents) + '/100';
       else words += ' and 00/100';
       if (v.negative && v.amount < 0) words = 'Negative ' + words;

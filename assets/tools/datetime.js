@@ -463,15 +463,19 @@
   /* ---- date details ---- */
   var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   function isoWeek(d) {
+    // Returns [weekNumber, isoYear]; the ISO year can differ from the
+    // calendar year for late-December and early-January dates.
     var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-    var day = (t.getUTCDay() + 6) % 7;
-    t.setUTCDate(t.getUTCDate() - day + 3);
-    var firstThursday = t.getTime();
-    var year = t.getUTCFullYear();
-    t.setUTCMonth(0, 1);
+    var dow = (t.getUTCDay() + 6) % 7; // Monday = 0
+    t.setUTCDate(t.getUTCDate() - dow); // Monday of this week
+    var thisMonday = t.getTime();
+    t.setUTCDate(t.getUTCDate() + 3); // Thursday of this week
+    var isoYear = t.getUTCFullYear();
+    t = new Date(Date.UTC(isoYear, 0, 1));
     if (t.getUTCDay() !== 4) t.setUTCDate(1 + ((4 - t.getUTCDay()) + 7) % 7);
-    var week1 = t.getTime();
-    return Math.round((firstThursday - week1) / 604800000) + 1;
+    t.setUTCDate(t.getUTCDate() - 3); // Monday of ISO week 1
+    var week = Math.round((thisMonday - t.getTime()) / 604800000) + 1;
+    return [week, isoYear];
   }
   T['date-details'] = {
     fields: [
@@ -485,7 +489,8 @@
       var doy = Math.floor((d - start) / 86400000) + 1;
       var end = new Date(d.getFullYear(), 11, 31);
       var daysInYear = (d.getFullYear() % 4 === 0 && d.getFullYear() % 100 !== 0) || d.getFullYear() % 400 === 0 ? 366 : 365;
-      var week = isoWeek(d);
+      var weekAndYear = isoWeek(d);
+      var week = weekAndYear[0], weekYear = weekAndYear[1];
       return {
         primary: [{
           label: a.dateStr(d),
@@ -494,7 +499,7 @@
         }],
         rows: [
           { label: 'Day of year', value: doy + ' of ' + daysInYear },
-          { label: 'ISO week number', value: 'Week ' + week + ' of ' + d.getFullYear() },
+          { label: 'ISO week number', value: 'Week ' + week + ' of ' + (weekYear === d.getFullYear() ? d.getFullYear() : weekYear + ' (ISO year)') },
           { label: 'Weekday', value: WEEKDAYS[d.getDay()] },
           { label: 'Days remaining in the year', value: (daysInYear - doy) + ' days' },
           { label: 'Quarter', value: 'Q' + (Math.floor(d.getMonth() / 3) + 1) },

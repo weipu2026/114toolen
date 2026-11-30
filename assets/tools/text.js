@@ -358,8 +358,8 @@
     ],
     compute: function (v) {
       var a = A();
-      var oldLines = String(v.old || '').split('\n');
-      var newLines = String(v.new || '').split('\n');
+      var oldLines = String(v.old || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+      var newLines = String(v.new || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
       var diff = lcsLines(oldLines, newLines);
       var rows = diff.map(function (d) {
         return [d[0] === '=' ? 'unchanged' : d[0] === '-' ? 'removed' : 'added', d[1], d[2]];
