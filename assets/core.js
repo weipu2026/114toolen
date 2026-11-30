@@ -121,10 +121,15 @@
   }
 
   function canvasToBlob(canvas, type, quality) {
-    return new Promise(function (resolve) {
-      if (canvas.toBlob) canvas.toBlob(resolve, type || 'image/jpeg', quality);
-      else {
+    return new Promise(function (resolve, reject) {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (blob) resolve(blob);
+          else reject(new Error('Canvas encoding failed'));
+        }, type || 'image/jpeg', quality);
+      } else {
         var d = canvas.toDataURL(type || 'image/jpeg', quality);
+        if (!d || d.indexOf('data:') !== 0) { reject(new Error('Canvas encoding failed')); return; }
         var bin = atob(d.split(',')[1]);
         var arr = new Uint8Array(bin.length);
         for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -323,6 +328,7 @@
         def.fields.forEach(function (f) { p.delete(f.name); });
         def.fields.forEach(function (f) {
           if (f.type === 'textarea') return; // keep long text out of the address bar
+          if (f.share === false) return; // sensitive fields stay out of the URL
           var val = v[f.name];
           if (val === '' || val === null || val === undefined) return;
           p.set(f.name, String(val));
@@ -338,14 +344,32 @@
       urlTimer = setTimeout(function () { syncUrl(v); }, 250);
     }
 
+    function validate(v) {
+      for (var i = 0; i < def.fields.length; i++) {
+        var f = def.fields[i];
+        if (f.type !== 'number' && f.type !== 'range') continue;
+        if (f.showIf && !f.showIf(v)) continue;
+        var val = v[f.name];
+        if (val == null || val === '') continue;
+        if (f.min != null && val < f.min) return { note: { text: (f.label || f.name) + ' must be at least ' + f.min + '.', warn: true } };
+        if (f.max != null && val > f.max) return { note: { text: (f.label || f.name) + ' must be at most ' + f.max + '.', warn: true } };
+      }
+      return null;
+    }
+
     function update(silent) {
       var v = values();
       applyVisibility(v);
       var out;
-      try {
-        out = def.compute(v) || {};
-      } catch (e) {
-        out = { note: { text: 'Something went wrong: ' + e.message, warn: true } };
+      var err = validate(v);
+      if (err) {
+        out = err;
+      } else {
+        try {
+          out = def.compute(v) || {};
+        } catch (e) {
+          out = { note: { text: 'Something went wrong: ' + e.message, warn: true } };
+        }
       }
       renderResults(results, out);
       if (silent !== true) scheduleUrl(v);

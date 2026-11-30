@@ -38,7 +38,13 @@ function headersFor(urlPath) {
 
 http.createServer((req, res) => {
   const [rawPath, query] = req.url.split('?');
-  let urlPath = decodeURIComponent(rawPath);
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(rawPath);
+  } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Bad Request');
+  }
   const dirIndex = path.join(ROOT, urlPath, 'index.html');
   if (!urlPath.endsWith('/') && fs.existsSync(dirIndex)) {
     res.writeHead(301, { Location: urlPath + '/' + (query ? '?' + query : '') });

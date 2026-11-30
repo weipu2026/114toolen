@@ -4,13 +4,11 @@
   var T = root.TOOLS || (root.TOOLS = {});
   function A() { return root.App; }
 
-  var LIMITS = [
-    ['X (Twitter) post', 280],
+  var SIMPLE_LIMITS = [
     ['Meta title', 60],
     ['Meta description', 160],
     ['Instagram caption', 2200],
     ['LinkedIn post', 3000],
-    ['SMS (single)', 160],
     ['YouTube title', 100]
   ];
 
@@ -19,6 +17,32 @@
     return t ? t.split(/\s+/).length : 0;
   }
   function codePoints(text) { return Array.from(text).length; }
+
+  /* X/Twitter weighted character counting: URLs are 23 chars, most
+     emojis and supplementary-plane chars count as 2, everything else is 1. */
+  function xWeighted(text) {
+    var re = /(https?:\/\/[^\s]+)|([\uD800-\uDBFF][\uDC00-\uDFFF])|([☀-➿])|([️])|([‍])|([ἀ0-ᾯF])/g;
+    var count = 0, m;
+    var last = 0;
+    while ((m = re.exec(text)) !== null) {
+      count += (text.slice(last, m.index).length);
+      last = m.index + m[0].length;
+      count += m[1] ? 23 : 2; // URL or emoji/supplementary
+    }
+    count += text.length - last;
+    return count;
+  }
+
+  /* SMS: GSM-7 allows 160 chars per segment; UCS-2 (Unicode) allows 70.
+     If any char is outside GSM-7, the whole message uses UCS-2. */
+  var GSM7 = /^[@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ!"#¤%&'()*+,\-./0-9:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà]*$/;
+  function smsSegments(text) {
+    var isGsm = GSM7.test(text);
+    var limit = isGsm ? 160 : 70;
+    var len = codePoints(text);
+    var segs = Math.ceil(len / limit);
+    return { limit: limit, segments: segs, isGsm: isGsm };
+  }
 
   T['word-counter'] = {
     fields: [
@@ -34,9 +58,26 @@
       var paragraphs = t.split(/\n\s*\n/).filter(function (p) { return p.trim(); }).length;
       var readMin = words / 200;
       var speakMin = words / 130;
-      var limits = LIMITS.map(function (l) {
-        var left = l[1] - chars;
-        return [l[0], a.int(l[1]), left >= 0 ? a.int(left) + ' left' : a.int(Math.abs(left)) + ' over'];
+      var xCount = xWeighted(t);
+      var sms = smsSegments(t);
+      var limits = [].concat(
+        [['X (Twitter) post', 280, xCount]],
+        SIMPLE_LIMITS.map(function (l) {
+          var left = l[1] - chars;
+          return [l[0], a.int(l[1]), left >= 0 ? a.int(left) + ' left' : a.int(Math.abs(left)) + ' over'];
+        }),
+        [['SMS (single)', sms.isGsm ? 160 : 70, sms.segments]]
+      ).map(function (l) {
+        var limit = l[1], used = l[2];
+        if (l[0] === 'X (Twitter) post') {
+          var left = 280 - used;
+          return [l[0], '280 (weighted)', left >= 0 ? a.int(left) + ' left' : a.int(Math.abs(left)) + ' over'];
+        }
+        if (l[0] === 'SMS (single)') {
+          var left2 = limit - used;
+          return [l[0], limit + ' (' + (sms.isGsm ? 'GSM-7' : 'UCS-2') + ')', left2 >= 0 ? a.int(Math.max(0, left2)) + ' left' : a.int(Math.abs(left2)) + ' over'];
+        }
+        return l;
       });
       return {
         primary: [{ label: 'Words', value: a.int(words), sub: a.int(chars) + ' characters · ' + a.int(paragraphs) + ' paragraphs' }],
@@ -131,10 +172,16 @@
       var chars = codePoints(t);
       var noSpaces = codePoints(t.replace(/\s/g, ''));
       var bytes = new TextEncoder().encode(t).length;
-      var rows = LIMITS.map(function (l) {
-        var left = l[1] - chars;
-        return [l[0], a.int(l[1]), left >= 0 ? left + ' left' : Math.abs(left) + ' over'];
-      });
+      var xCount = xWeighted(t);
+      var sms = smsSegments(t);
+      var rows = [].concat(
+        [['X (Twitter) post', '280 (weighted)', (280 - xCount >= 0 ? a.int(280 - xCount) + ' left' : a.int(xCount - 280) + ' over')]],
+        SIMPLE_LIMITS.map(function (l) {
+          var left = l[1] - chars;
+          return [l[0], a.int(l[1]), left >= 0 ? left + ' left' : Math.abs(left) + ' over'];
+        }),
+        [['SMS (single)', sms.isGsm ? 160 : 70 + ' (' + (sms.isGsm ? 'GSM-7' : 'UCS-2') + ')', (sms.isGsm ? 160 : 70) - sms.segments >= 0 ? a.int(Math.max(0, (sms.isGsm ? 160 : 70) - sms.segments)) + ' left' : a.int(sms.segments - (sms.isGsm ? 160 : 70)) + ' over']]
+      );
       return {
         primary: [{ label: 'Characters', value: a.int(chars), sub: a.int(noSpaces) + ' without spaces · ' + a.int(bytes) + ' bytes (UTF-8)' }],
         rows: [
@@ -165,7 +212,7 @@
         if (!map.has(key)) map.set(key, { line: line, i: i });
         else if (v.keep === 'last') map.set(key, { line: line, i: i });
       });
-      var kept = Array.from(map.values()).sort(function (x, y) { return x.i - y.i; }).map(function (o) { return o.line; });
+      var kept = Array.from(map.values()).sort(function (x, y) { return x.i - y.i; }).map(function (o) { return v.trim ? o.line.trim() : o.line; });
       var removed = lines.length - kept.length;
       return {
         primary: [{ label: 'Unique lines', value: a.int(kept.length), sub: a.int(removed) + ' duplicate' + (removed === 1 ? '' : 's') + ' removed' }],
@@ -193,7 +240,16 @@
       if (v.dedupe) lines = Array.from(new Set(lines));
       var out = lines.slice();
       var cmp;
-      if (v.type === 'number') cmp = function (x, y) { return (parseFloat(x) || 0) - (parseFloat(y) || 0); };
+      if (v.type === 'number') {
+        var isNum = function (s) { return s !== '' && isFinite(parseFloat(s)); };
+        cmp = function (x, y) {
+          var nx = parseFloat(x), ny = parseFloat(y);
+          if (isNum(x) && isNum(y)) return nx - ny;
+          if (isNum(x)) return -1;
+          if (isNum(y)) return 1;
+          return x < y ? -1 : x > y ? 1 : 0;
+        };
+      }
       else if (v.type === 'length') cmp = function (x, y) { return x.length - y.length; };
       else cmp = function (x, y) {
         return x.localeCompare(y, 'en', { sensitivity: 'base' }) || (x < y ? -1 : x > y ? 1 : 0);

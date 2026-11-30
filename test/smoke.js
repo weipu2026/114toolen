@@ -96,5 +96,19 @@ expect('base64-encoder', { mode: 'encode', text: 'Hello', urlSafe: false }, 'SGV
 expect('base64-encoder', { mode: 'decode', text: 'SGVsbG8=', urlSafe: false }, 'Hello', o => o.output.value === 'Hello');
 expect('url-encoder', { mode: 'encode', scope: 'component', text: 'a b&c' }, 'a%20b%26c', o => o.output.value === 'a%20b%26c');
 
+/* regression: hourly-to-salary must reject 0 hours */
+expect('hourly-to-salary', { mode: 'toHourly', rate: 52000, hours: 0, weeks: 52 }, '0 hours error', o => o.note && o.note.warn === true);
+/* regression: BMI must reject negative weight */
+expect('bmi-calculator', { units: 'metric', cm: 175, kg: -70 }, 'negative BMI error', o => o.note && o.note.warn === true);
+/* regression: Feb 29 birthday in non-leap year uses Feb 28 */
+expect('age-calculator', { dob: '2000-02-29', asof: '2025-03-01' }, 'Feb 29 non-leap', o => {
+  var m = o.primary[0].value.match(/(\d+) years, (\d+) months, (\d+) day/);
+  return m && m[2] === '0' && m[3] === '1'; // 25 years, 0 months, 1 day (Feb 28 to Mar 1)
+});
+/* regression: dedup trim applies to output */
+expect('remove-duplicate-lines', { text: ' a \na', trim: true, case: false, keep: 'first' }, 'trimmed output', o => o.output.value === 'a');
+/* regression: numeric sort puts non-numbers after numbers */
+expect('sort-lines', { text: '10\nabc\n2', type: 'number', order: 'asc', dedupe: false }, 'invalid number sort', o => o.output.value === '2\n10\nabc');
+
 console.log(`\n${checked} computations, ${failures} failures`);
 process.exit(failures ? 1 : 0);

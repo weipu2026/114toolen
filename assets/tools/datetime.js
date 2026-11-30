@@ -32,9 +32,9 @@
     if (cand < new Date(from.getFullYear(), from.getMonth(), from.getDate())) {
       cand = new Date(y + 1, dob.getMonth(), dob.getDate());
     }
-    // 29 February in a non-leap year rolls to 1 March
+    // 29 February in a non-leap year falls on 28 February
     if (dob.getMonth() === 1 && dob.getDate() === 29 && cand.getMonth() === 2) {
-      cand = new Date(cand.getFullYear(), 2, 1);
+      cand = new Date(cand.getFullYear(), 1, 28);
     }
     return cand;
   }
@@ -343,6 +343,8 @@
     ['America/Los_Angeles', 'Los Angeles'],
     ['America/Chicago', 'Chicago'],
     ['America/New_York', 'New York'],
+    ['America/Toronto', 'Toronto'],
+    ['America/Vancouver', 'Vancouver'],
     ['America/Sao_Paulo', 'São Paulo'],
     ['Europe/London', 'London'],
     ['Europe/Paris', 'Paris'],
@@ -371,8 +373,55 @@
     var off = offset(guess);
     var utc = guess - off;
     var off2 = offset(utc);
-    if (off2 !== off) utc = guess - off2;
+    if (off2 !== off) {
+      // Ambiguous or nonexistent local time during a DST transition.
+      // Try the other offset and pick whichever round-trips correctly.
+      var utc2 = guess - off2;
+      var off3 = offset(utc2);
+      if (off3 === off2) utc = utc2;
+    }
     return utc;
+  }
+
+  function checkDstGap(utc, y, mo, d, h, mi, tz) {
+    // Returns a warning string if the local time does not exist or is ambiguous.
+    // `utc` is the result of zonedToUtc for the given local time.
+    function offset(ms) {
+      var dtf = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, hour12: false,
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      var parts = dtf.formatToParts(new Date(ms)).reduce(function (acc, p) { acc[p.type] = p.value; return acc; }, {});
+      var asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, (+parts.hour) % 24, +parts.minute, +parts.second);
+      return asUTC - ms;
+    }
+    function localParts(ms) {
+      var fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, hour12: false,
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      });
+      return fmt.formatToParts(new Date(ms)).reduce(function (acc, p) { acc[p.type] = p.value; return acc; }, {});
+    }
+    function matches(ms) {
+      var p = localParts(ms);
+      return ((+p.hour) % 24 === h && +p.minute === mi);
+    }
+    // Check if the chosen UTC round-trips to the same local time.
+    if (!matches(utc)) {
+      return 'This local time does not exist during the daylight saving transition. The tool used the nearest valid time.';
+    }
+    // Check if a different offset also produces the same local time (fall back ambiguity).
+    var off = offset(utc);
+    var off2 = offset(utc + 3600000);
+    if (off2 !== off) {
+      var utc2 = Date.UTC(y, mo - 1, d, h, mi) - off2;
+      if (matches(utc2)) {
+        return 'This local time is ambiguous during the daylight saving transition. The tool picked one of the two possible UTC values.';
+      }
+    }
+    return null;
   }
 
   T['time-zone-converter'] = {
@@ -390,6 +439,7 @@
       if (!d) return { note: { text: 'Pick a date.', warn: true } };
       var tp = (v.time || '00:00').split(':');
       var utc = zonedToUtc(d.getFullYear(), d.getMonth() + 1, d.getDate(), +tp[0] || 0, +tp[1] || 0, v.from);
+      var dstWarn = checkDstGap(utc, d.getFullYear(), d.getMonth() + 1, d.getDate(), +tp[0] || 0, +tp[1] || 0, v.from);
       var rows = ZONES.map(function (z) {
         var fmt = new Intl.DateTimeFormat('en-GB', {
           timeZone: z[0], weekday: 'short', day: '2-digit', month: 'short',
@@ -405,7 +455,7 @@
           value: new Date(utc).toISOString().slice(0, 19).replace('T', ' ') + ' UTC'
         }],
         table: { head: ['City', 'Local time', 'Offset'], rows: rows },
-        note: { text: 'Offsets include daylight saving for the chosen date.' }
+        note: dstWarn ? { text: dstWarn, warn: true } : { text: 'Offsets include daylight saving for the chosen date.' }
       };
     }
   };

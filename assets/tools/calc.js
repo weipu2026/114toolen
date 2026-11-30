@@ -91,6 +91,7 @@
         kg = v.lb * 0.45359237;
       }
       if (!(m > 0)) return { note: { text: 'Enter a height greater than zero.', warn: true } };
+      if (!(kg > 0)) return { note: { text: 'Enter a weight greater than zero.', warn: true } };
       var bmi = kg / (m * m);
       var cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy weight' : bmi < 30 ? 'Overweight' : 'Obese';
       var lo = 18.5 * m * m, hi = 24.9 * m * m;
@@ -146,8 +147,10 @@
     compute: function (v) {
       var a = A();
       var hours = v.hours, weeks = v.weeks;
+      if (v.mode === 'toHourly' && !(hours > 0)) return { note: { text: 'Hours per week must be greater than zero to convert salary to an hourly rate.', warn: true } };
+      if (!(weeks > 0)) return { note: { text: 'Weeks per year must be greater than zero.', warn: true } };
       var annual = v.mode === 'toSalary' ? v.rate * hours * weeks : v.rate;
-      var hourly = v.mode === 'toSalary' ? v.rate : v.rate / (hours * weeks || 1);
+      var hourly = v.mode === 'toSalary' ? v.rate : v.rate / (hours * weeks);
       return {
         primary: [{
           label: v.mode === 'toSalary' ? 'Annual salary' : 'Equivalent hourly rate',

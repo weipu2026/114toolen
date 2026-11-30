@@ -37,11 +37,20 @@ for (const t of meta.tools) {
       v[f.name] = m;
       runs++;
       try {
-        const s = JSON.stringify(def.compute(v));
-        if (/NaN|undefined|Infinity/.test(s)) {
-          bad++;
-          console.log(`LEAK ${t.slug} ${f.name}=${JSON.stringify(m)} :: ${s.match(/.{0,60}(NaN|undefined|Infinity).{0,30}/)[0]}`);
+        const out = def.compute(v);
+        function check(o, path) {
+          if (o === null || o === undefined) return;
+          if (typeof o === 'number' && !Number.isFinite(o)) {
+            bad++;
+            console.log(`NONFINITE ${t.slug} ${f.name}=${JSON.stringify(m)} :: ${path} = ${o}`);
+            return;
+          }
+          if (typeof o === 'object') {
+            for (const k in o) check(o[k], path + '.' + k);
+          }
+          if (Array.isArray(o)) o.forEach((x, i) => check(x, path + '[' + i + ']'));
         }
+        check(out, 'root');
       } catch (e) {
         bad++;
         console.log(`THROW ${t.slug} ${f.name}=${JSON.stringify(m)} :: ${e.message}`);

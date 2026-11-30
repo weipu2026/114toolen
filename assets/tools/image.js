@@ -66,6 +66,7 @@
       host.appendChild(out);
 
       var fileEl, img = null, lastUrl = null, sourceName = 'image';
+      var seq = 0;
 
       function setPreview(blob) {
         if (lastUrl) URL.revokeObjectURL(lastUrl);
@@ -90,19 +91,27 @@
           api.renderResults(out, { note: { text: 'Choose an image to compress. Nothing leaves your device.' } });
           return;
         }
+        var mySeq = ++seq;
         var fmt = document.getElementById('ic-fmt').value;
         var mime = mimeFor(fmt);
         var quality = parseInt(document.getElementById('ic-q').value, 10) / 100;
         var maxW = parseInt(document.getElementById('ic-w').value, 10) || 0;
         var target = parseInt(document.getElementById('ic-target').value, 10) || 0;
         var canvas = draw(img, maxW, fmt === 'jpeg');
-        var blob = await api.canvasToBlob(canvas, mime, quality);
+        var blob;
+        try {
+          blob = await api.canvasToBlob(canvas, mime, quality);
+        } catch (e) {
+          if (mySeq === seq) api.renderResults(out, { note: { text: 'Could not encode the image. Try a different format.', warn: true } });
+          return;
+        }
+        if (mySeq !== seq) return;
 
         if (target > 0 && blob.size > target * 1024 && fmt !== 'png') {
           var lo = 0.05, hi = quality;
           for (var i = 0; i < 8 && blob.size > target * 1024; i++) {
             var mid = (lo + hi) / 2;
-            blob = await api.canvasToBlob(canvas, mime, mid);
+            try { blob = await api.canvasToBlob(canvas, mime, mid); } catch (e) { break; }
             if (blob.size > target * 1024) hi = mid; else lo = mid;
           }
         }
@@ -114,8 +123,9 @@
           c2.height = Math.max(1, Math.round(canvas.height * ratio));
           c2.getContext('2d').drawImage(canvas, 0, 0, c2.width, c2.height);
           canvas = c2;
-          blob = await api.canvasToBlob(canvas, mime, 0.8);
+          try { blob = await api.canvasToBlob(canvas, mime, 0.8); } catch (e) {}
         }
+        if (mySeq !== seq) return;
 
         setPreview(blob);
         var saved = img.file.size ? (1 - blob.size / img.file.size) * 100 : 0;
@@ -181,9 +191,11 @@
       host.appendChild(out);
 
       var img = null, lastUrl = null;
+      var seq = 0;
 
       function run(changed) {
         if (!img) { api.renderResults(out, { note: { text: 'Choose an image to resize.' } }); return; }
+        var mySeq = ++seq;
         var wEl = document.getElementById('ir-w');
         var hEl = document.getElementById('ir-h');
         var lock = document.getElementById('ir-lock').checked;
@@ -203,6 +215,7 @@
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, 0, 0, w, h);
         c.toBlob(function (blob) {
+          if (mySeq !== seq || !blob) return;
           if (lastUrl) URL.revokeObjectURL(lastUrl);
           lastUrl = URL.createObjectURL(blob);
           pv.img.src = lastUrl;
@@ -259,9 +272,11 @@
       host.appendChild(out);
 
       var img = null, lastUrl = null;
+      var seq = 0;
 
       async function run() {
         if (!img) { api.renderResults(out, { note: { text: 'Choose an image to convert.' } }); return; }
+        var mySeq = ++seq;
         var fmt = document.getElementById('cv-fmt').value;
         var q = parseInt(document.getElementById('cv-q').value, 10) / 100;
         var c = document.createElement('canvas');
@@ -269,7 +284,14 @@
         var ctx = c.getContext('2d');
         if (fmt === 'jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
         ctx.drawImage(img, 0, 0);
-        var blob = await api.canvasToBlob(c, mimeFor(fmt), q);
+        var blob;
+        try {
+          blob = await api.canvasToBlob(c, mimeFor(fmt), q);
+        } catch (e) {
+          if (mySeq === seq) api.renderResults(out, { note: { text: 'Could not encode the image.', warn: true } });
+          return;
+        }
+        if (mySeq !== seq) return;
         if (lastUrl) URL.revokeObjectURL(lastUrl);
         lastUrl = URL.createObjectURL(blob);
         pv.img.src = lastUrl;

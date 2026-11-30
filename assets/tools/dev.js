@@ -263,8 +263,8 @@
   /* ---------------- UUID ---------------- */
 
   function uuid4() {
-    if (typeof crypto !== 'undefined') {
-      if (crypto.randomUUID) return crypto.randomUUID();
+    if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
       var b = new Uint8Array(16);
       crypto.getRandomValues(b);
       b[6] = (b[6] & 0x0f) | 0x40;
@@ -272,7 +272,7 @@
       var h = Array.from(b, function (x) { return x.toString(16).padStart(2, '0'); }).join('');
       return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
     }
-    return '00000000-0000-4000-8000-000000000000';
+    return null;
   }
 
   T['uuid-generator'] = {
@@ -292,16 +292,26 @@
       var gen = api.el('button', 'btn btn-sm');
       gen.type = 'button'; gen.textContent = 'Generate';
       bar.appendChild(gen);
+      var dl = api.el('button', 'btn btn-ghost btn-sm');
+      dl.type = 'button'; dl.textContent = 'Download .txt';
+      bar.appendChild(dl);
 
       var out = api.el('div', 'results');
       host.appendChild(form);
       host.appendChild(bar);
       host.appendChild(out);
 
+      var lastList = '';
+
       function run() {
         var n = Math.max(1, Math.min(500, parseInt(document.getElementById('uu-count').value, 10) || 1));
         var upper = document.getElementById('uu-upper').checked;
         var hyphen = document.getElementById('uu-hyphen').checked;
+        var first = uuid4();
+        if (!first) {
+          api.renderResults(out, { note: { text: 'Your browser does not support cryptographic random generation. UUIDs require a secure random source.', warn: true } });
+          return;
+        }
         var list = [];
         for (var i = 0; i < n; i++) {
           var u = uuid4();
@@ -309,11 +319,17 @@
           if (upper) u = u.toUpperCase();
           list.push(u);
         }
+        lastList = list.join('\n');
         api.renderResults(out, {
           primary: [{ label: 'UUIDs generated', value: String(n), copy: false }],
-          output: { label: 'UUID v4', value: list.join('\n') }
+          output: { label: 'UUID v4', value: lastList }
         });
       }
+
+      dl.addEventListener('click', function () {
+        if (!lastList) { api.toast('Generate some UUIDs first'); return; }
+        api.downloadText(lastList, 'uuids.txt', 'text/plain;charset=utf-8');
+      });
 
       gen.addEventListener('click', run);
       document.getElementById('uu-count').addEventListener('input', run);

@@ -180,7 +180,7 @@ module.exports = {
         'Set the annual rate, years and compounding frequency.',
         'Read the final balance, contributions and interest.'
       ],
-      formula: 'FV = P(1+i)^m + PMT × [((1+i)^m − 1) ÷ i], where i = (1 + r/n)^(n/12) − 1',
+      formula: 'FV = P(1+i)^m + PMT × [((1+i)^m − 1) ÷ i], where i = (1 + r/n)^(n/12) − 1. Contributions are added monthly; compounding frequency affects the effective monthly rate.',
       examples: [
         { q: '$10,000 at 7% compounded monthly for 20 years', a: '$40,387' }
       ],
@@ -425,7 +425,7 @@ module.exports = {
         'Subtract the unpaid break in minutes.',
         'Add days worked and an hourly rate for pay.'
       ],
-      formula: 'hours = (end − start − break) × days; pay = hours × rate',
+      formula: 'hours = (end − start − break ÷ 60) × days; pay = hours × rate',
       examples: [
         { q: '9:00–17:30, 30-minute break, 5 days, $20/h', a: '40 hours, $800' }
       ],
@@ -710,8 +710,8 @@ module.exports = {
       cat: 'developer',
       icon: 'palette',
       title: 'Color Converter — HEX, RGB, HSL & Contrast',
-      desc: 'Convert colors between HEX, RGB, HSL and HSV, pick from a color wheel, and check contrast against black and white.',
-      lede: 'Design tools, CSS and brand guidelines each speak a different color format. Enter any hex value, pick a color, and get RGB, HSL and the contrast ratios you need for accessible text.',
+      desc: 'Enter a HEX color and read its RGB, HSL and HSV values, or pick from the color picker. Check contrast against black and white.',
+      lede: 'Design tools, CSS and brand guidelines each speak a different color format. Enter a hex value, pick a color, and get RGB, HSL, HSV and the contrast ratios you need for accessible text.',
       howto: [
         'Type a hex code or use the color picker.',
         'Read the RGB, HSL and HSV values.',
@@ -811,7 +811,7 @@ module.exports = {
       desc: 'Compress JPG, PNG and WebP images locally, adjusting quality, maximum width or a target file size. Images never leave your device.',
       lede: 'Upload limits are usually about file size, not dimensions. This compressor re-encodes in the browser, so you can hit a 200 KB or 2 MB cap without your photos touching a server.',
       howto: [
-        'Drop in an image.',
+        'Upload an image.',
         'Set quality, width or a target size.',
         'Download the compressed file.'
       ],
@@ -881,8 +881,8 @@ module.exports = {
       cat: 'image',
       icon: 'id',
       title: 'Passport Photo — US, UK & EU Size Crops',
-      desc: 'Crop a photo to official passport and visa sizes for the US, UK, EU, Canada, India and China at 300 DPI, ready to print or upload.',
-      lede: 'Passport photos fail on millimeters, not on looks. Choose the country preset and the tool crops to the exact aspect ratio and exports at 300 DPI, so the print size matches the specification.',
+      desc: 'Crop a photo to official passport and visa sizes for the US, UK, EU, Canada, Australia, India and China at 300 DPI, ready to print or upload.',
+      lede: 'Passport photos fail on millimeters, not on looks. Choose the country preset and the tool crops to the exact aspect ratio and pixel dimensions that correspond to 300 DPI, so the print size matches the specification.',
       howto: [
         'Upload a portrait photo.',
         'Choose the country or document size.',
@@ -894,7 +894,7 @@ module.exports = {
       ],
       faq: [
         { q: 'Can I use a phone photo?', a: 'Yes, if the face is front-on, evenly lit and against a plain background.' },
-        { q: 'What DPI should I use?', a: '300 DPI is the print standard. Some online portals accept the pixel dimensions directly.' },
+        { q: 'What DPI should I use?', a: 'The output pixel dimensions match 300 DPI for the specified print size. Set your printer or print service to 300 DPI when printing.' },
         { q: 'Does this guarantee acceptance?', a: 'No. Rules on expression, background and head size vary; check the official guidance for your document.' }
       ]
     },
